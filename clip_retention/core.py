@@ -114,7 +114,8 @@ def train(initial, vocab, train_data, *, method, settings=Settings(), seed=0,
         return settings.scale * (image_next @ (text_next - text_next.mean(dim=0)).T)
 
     rng = np.random.default_rng(seed)
-    probe = rng.permutation(len(labels))[:settings.batch_size]
+    anchor_rng = np.random.default_rng(seed + 1)
+    probe = np.random.default_rng(seed).permutation(len(labels))[:settings.batch_size]
     probe_ids = torch.as_tensor(probe, device=device)
     preview = {}
     if method == "protected":
@@ -150,7 +151,7 @@ def train(initial, vocab, train_data, *, method, settings=Settings(), seed=0,
             if prepared:
                 distances = []
                 for x, t, teacher in prepared:
-                    ids = torch.as_tensor(rng.integers(len(x), size=len(batch)), device=device)
+                    ids = torch.as_tensor(anchor_rng.integers(len(x), size=len(batch)), device=device)
                     distances.append(F.kl_div(score(x[ids], t).log_softmax(dim=-1), teacher[ids],
                                               reduction="batchmean"))
                 loss = loss + settings.kl_weight * torch.stack(distances).mean()
