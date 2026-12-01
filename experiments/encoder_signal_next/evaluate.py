@@ -1,5 +1,6 @@
 """Evaluate locked encoder scores, with dataset-block uncertainty and control comparisons."""
 from argparse import ArgumentParser
+from hashlib import file_digest
 from itertools import combinations
 import json
 from pathlib import Path
@@ -13,9 +14,13 @@ from src.signal_gap import fit_gaussian_ledoit_wolf, frechet_distance
 METHODS = ("loss_response", "margin_probe", "gap", "majority", "iimm", "drift")
 CANDIDATES = ("loss_response", "margin_probe")
 CONTROLS = ("majority", "gap", "iimm")
+DEVELOPMENT_SHA256 = "34143e12a39387353727e6d193f5114b80f3e58edaf0b92428a51a952a967e0a"
 
 
 def load(run, development):
+    with development.open("rb") as handle:
+        if file_digest(handle, "sha256").hexdigest() != DEVELOPMENT_SHA256:
+            raise ValueError("Baseline constants require the registered development export.")
     features = pd.concat([pd.read_json(run / f"inputs-{seed}.json") for seed in SEEDS])
     expect_grid(features)
     scores = pd.DataFrame([json.loads(path.read_text()) for path in sorted(run.glob("pair-*.json"))])
