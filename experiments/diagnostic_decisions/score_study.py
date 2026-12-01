@@ -1,5 +1,6 @@
 """Analyse a closed, authorized confirmatory study using its private test key."""
 from argparse import ArgumentParser
+from collections import Counter
 import json
 from pathlib import Path
 import sqlite3
@@ -50,7 +51,7 @@ def analysis(db, bank_path, key_path):
             upper.append(value)
             participant_rows.append({"utility": value, "new_gain": score["new_gain"],
                                      "violated": violates(score), "time": record["elapsed"],
-                                     "regret": oracle - value, "case": code})
+                                     "regret": oracle - value, "case": code, "family": record["family"]})
         bounds[(pair, arm)] = (np.mean(lower), np.mean(upper))
         if len(participant_rows) == len(ids):
             actual[(pair, arm)] = np.mean([r["utility"] for r in participant_rows])
@@ -73,15 +74,19 @@ def analysis(db, bank_path, key_path):
         inference = {"contrast_pp": observed, "ci_95": ci, "randomization_p": p_value,
                      "qualified": ci[0] > 0 and p_value < .05}
 
-    def summaries(rows):
-        flattened = [trial for person in rows for trial in person]
-        return {"enrolled": len(rows), "complete": sum(len(person) == 12 for person in rows),
-                "answered": len(flattened),
+    def measurements(flattened):
+        return {"answered": len(flattened),
+                "family_counts": dict(Counter(row["family"] for row in flattened)),
                 **{name: float(np.mean([outcome[name] for outcome in flattened])) if flattened else None
                    for name in ("utility", "new_gain", "violated", "time", "regret")}}
 
-    cases = {code: {arm: summaries([[row for row in trials if row["case"] == code] for trials in people])
-                    for arm, people in arms.items()} for code in key}
+    def summaries(rows):
+        flattened = [trial for person in rows for trial in person]
+        return {"enrolled": len(rows), "complete": sum(len(person) == 12 for person in rows),
+                **measurements(flattened)}
+
+    cases = {code: {arm: measurements([row for user in users for row in user if row["case"] == code])
+                    for arm, users in arms.items()} for code in key}
     return {"complete_pairs": len(contrast), "inference": inference,
             "attrition_bounds_pp": [worst, best], "arms": {arm: summaries(rows) for arm, rows in arms.items()},
             "by_case": cases}

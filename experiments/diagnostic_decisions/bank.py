@@ -14,7 +14,6 @@ from experiments.encoder_signal_next.statistics import expect_grid
 
 PLAYLIST_SEED = 73133
 PLAYLISTS = 15
-TARGET = 180
 
 
 def encode(obj):
