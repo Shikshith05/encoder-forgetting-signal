@@ -5,17 +5,17 @@ from pathlib import Path
 
 from clip_retention.backbone import ImageFiles
 from clip_retention.bundle import Bundle
-from clip_retention.core import Adapter, METHODS, Settings, logits, train
-from clip_retention.evaluation import accuracy, audit
+from clip_retention.core import Adapter, Features, METHODS, Settings, Vocabulary, logits, train
+from clip_retention.evaluation import accuracy, audit, boundary_drift
 
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}
 
 
 @dataclass(frozen=True)
 class Task:
-    vocab: object
-    fit: object
-    test: object
+    vocab: Vocabulary
+    fit: Features
+    test: Features
 
 
 def samples(path, classes, *, required=True):
@@ -62,8 +62,11 @@ def compare(old_dir, new_dir, backbone, *, settings=Settings(), seed=0):
     cross_split = (old_train | new_train) & (old_test | new_test)
     if cross_split:
         raise ValueError(f"Found {len(cross_split)} byte-identical images across training and test data.")
-    source = prepare("Old task", *old, backbone)
-    target = prepare("New task", *new, backbone)
+    old_name, new_name = Path(old_dir).resolve().name, Path(new_dir).resolve().name
+    if old_name == new_name:
+        old_name, new_name = "Old task", "New task"
+    source = prepare(old_name, *old, backbone)
+    target = prepare(new_name, *new, backbone)
     initial, _ = train(Adapter.identity(target.vocab.text_features.shape[1]), source.vocab, source.fit,
                        method="unrestricted", settings=settings, seed=seed)
     result, bundles = {}, {}
@@ -72,6 +75,8 @@ def compare(old_dir, new_dir, backbone, *, settings=Settings(), seed=0):
         if method != "no-update":
             updated, preview = train(initial, target.vocab, target.fit, method=method, settings=settings,
                                      seed=seed, old_tasks=(source.vocab,), anchors=(source.fit,))
+        if method == "protected" and boundary_drift(source.vocab, initial, updated, settings.scale) >= 1e-8:
+            raise ArithmeticError("The protected update exceeded the logit preservation tolerance.")
         result[method] = {"target_accuracy": accuracy(target.test, target.vocab, updated, settings.scale),
                           "source_audit": audit(source.test, source.vocab, initial, updated, settings.scale),
                           "preview": preview}
@@ -90,13 +95,10 @@ def extend(bundle, name, root, backbone, *, epochs=12, seed=0):
     settings = Settings(epochs=epochs, scale=bundle.scale)
     updated, preview = train(bundle.state, target.vocab, target.fit, method="protected",
                              settings=settings, seed=seed, old_tasks=bundle.vocabularies)
-    old_drift = {}
-    for vocab in bundle.vocabularies:
-        # A matrix-level check of all old class score differences for any input embedding.
-        import numpy as np
-        old_linear = logits(np.eye(512), vocab.text_features, bundle.state.vision, bundle.state.text, bundle.scale)
-        new_linear = logits(np.eye(512), vocab.text_features, updated.vision, updated.text, bundle.scale)
-        old_drift[vocab.name] = float(np.abs(new_linear - old_linear).max())
+    old_drift = {vocab.name: boundary_drift(vocab, bundle.state, updated, bundle.scale)
+                 for vocab in bundle.vocabularies}
+    if max(old_drift.values()) >= 1e-8:
+        raise ArithmeticError("The extended update exceeded the protected logit tolerance.")
     report = {"task": target.vocab.name,
               "new_before": accuracy(target.test, target.vocab, bundle.state, bundle.scale),
               "new_after": accuracy(target.test, target.vocab, updated, bundle.scale),
