@@ -58,3 +58,4 @@ See the [new research experiment](experiments/encoder_specific_signal_methods/RE
 
 [Four-dataset encoder study](experiments/encoder_signal_next/README.md)
 [Post-training reserve diagnostic](experiments/encoder_reserve_next/README.md)
+[Larger-reserve follow-up](experiments/encoder_reserve_large/README.md)
