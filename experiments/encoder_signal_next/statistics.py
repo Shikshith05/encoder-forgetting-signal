@@ -6,17 +6,17 @@ DOMAINS = ("CIFAR10", "KMNIST", "USPS", "UCMerced")
 SEEDS = (0, 1, 2)
 
 
-def expect_grid(frame):
+def expect_grid(frame, domains=DOMAINS):
     keys = list(zip(frame.O, frame.N, frame.seed))
-    expected = {(old, new, seed) for old in DOMAINS for new in DOMAINS
+    expected = {(old, new, seed) for old in domains for new in domains
                 for seed in SEEDS if old != new}
-    if len(keys) != 36 or set(keys) != expected:
-        raise ValueError("Expected exactly one row for each of the 36 locked pairs and seeds.")
+    if len(keys) != len(expected) or set(keys) != expected:
+        raise ValueError(f"Expected exactly one row for each of the {len(expected)} locked pairs and seeds.")
 
 
-def subsets(frame):
+def subsets(frame, domains=DOMAINS):
     yield "pooled", frame
-    for domain in DOMAINS:
+    for domain in domains:
         yield f"source:{domain}", frame[frame.O == domain]
         yield f"target:{domain}", frame[frame.N == domain]
         yield f"without:{domain}", frame[(frame.O != domain) & (frame.N != domain)]
@@ -24,14 +24,14 @@ def subsets(frame):
         yield f"seed:{seed}", frame[frame.seed == seed]
 
 
-def vertex_draws(frame, difference):
+def vertex_draws(frame, difference, domains=DOMAINS):
     if not len(frame):
         return np.empty((0, difference.shape[1]))
-    index = {name: i for i, name in enumerate(DOMAINS)}
+    index = {name: i for i, name in enumerate(domains)}
     old = np.array([index[name] for name in frame.O])
     new = np.array([index[name] for name in frame.N])
-    counts = np.array([[draw.count(i) for i in range(len(DOMAINS))]
-                       for draw in product(range(len(DOMAINS)), repeat=len(DOMAINS))])
+    counts = np.array([[draw.count(i) for i in range(len(domains))]
+                       for draw in product(range(len(domains)), repeat=len(domains))])
     weights = counts[:, old] * counts[:, new]
     support = weights.sum(axis=1) > 0
     weights = weights[support]

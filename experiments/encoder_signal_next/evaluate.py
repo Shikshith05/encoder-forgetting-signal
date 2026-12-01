@@ -17,14 +17,14 @@ CONTROLS = ("majority", "gap", "iimm")
 DEVELOPMENT_SHA256 = "34143e12a39387353727e6d193f5114b80f3e58edaf0b92428a51a952a967e0a"
 
 
-def load(run, development):
+def load(run, development, domains=DOMAINS):
     with development.open("rb") as handle:
         if file_digest(handle, "sha256").hexdigest() != DEVELOPMENT_SHA256:
             raise ValueError("Baseline constants require the registered development export.")
     features = pd.concat([pd.read_json(run / f"inputs-{seed}.json") for seed in SEEDS])
-    expect_grid(features)
+    expect_grid(features, domains)
     scores = pd.DataFrame([json.loads(path.read_text()) for path in sorted(run.glob("pair-*.json"))])
-    expect_grid(scores)
+    expect_grid(scores, domains)
     scores = scores.merge(features[["O", "N", "seed", "pre_IIMM_B"]],
                           on=["O", "N", "seed"], validate="one_to_one")
     scores["delta"] = scores.F_V - scores.F_L
@@ -45,7 +45,7 @@ def load(run, development):
         with np.load(run / f"geometry-{seed}.npz") as geometry:
             gaussians = {field: fit_gaussian_ledoit_wolf(geometry[field])
                          for field in geometry.files}
-        for a, b in combinations(DOMAINS, 2):
+        for a, b in combinations(domains, 2):
             distances = [frechet_distance(*gaussians[f"{a}_{side}"], *gaussians[f"{b}_{side}"])
                          for side in ("image", "text")]
             v, t = np.array(distances) / scales

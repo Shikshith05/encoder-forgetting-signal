@@ -45,12 +45,13 @@ class Domain:
     classes: tuple
     tokens: torch.Tensor
 
-    def indices(self, seed):
+    def indices(self, seed, reserve_size=64):
         train = permute(self.fit_pool, seed)
         test = permute(self.test_pool, seed)
-        if len(train) < 320:
+        stop = 256 + reserve_size
+        if len(train) < stop:
             raise ValueError(f"{self.name} has insufficient training images.")
-        return {"train": train[:256], "reserve": train[256:320], "test": test[:384]}
+        return {"train": train[:256], "reserve": train[256:stop], "test": test[:384]}
 
 
 def permute(indices, seed):
@@ -176,13 +177,13 @@ def write(path, payload):
     temp.replace(path)
 
 
-def run_seed(model, initial, domains, seed, device, out):
+def run_seed(model, initial, domains, seed, device, out, reserve_size=64):
     seed_everything(seed)
-    indices = {name: domain.indices(seed) for name, domain in domains.items()}
+    indices = {name: domain.indices(seed, reserve_size) for name, domain in domains.items()}
     pretrained = {name: pack(model, domain, domain.train, indices[name]["train"], device)
                   for name, domain in domains.items()}
     np.savez(out / f"geometry-{seed}.npz",
-             **{f"{name}_{side}": pretrained[name][index] for name in DOMAINS
+             **{f"{name}_{side}": pretrained[name][index] for name in domains
                 for index, side in enumerate(("image", "text"))})
     write(out / f"inputs-{seed}.json",
           [dict(initial_inputs(pretrained, old, new), seed=seed)
@@ -213,8 +214,9 @@ def run_seed(model, initial, domains, seed, device, out):
                 signal.update(loss_response=relative_difference(v, t), loss_V=v, loss_L=t)
 
             def first_update():
-                after = pack(model, old, old.train, old_indices["reserve"], device)
-                probe, _ = swap(reserve, after, old_indices["reserve"], pair)
+                probe_ids = old_indices["reserve"][:64]
+                after = pack(model, old, old.train, probe_ids, device)
+                probe, _ = swap((reserve[0][:64], reserve[1], reserve[2][:64]), after, probe_ids, pair)
                 v, t = probe["M_F_V"], probe["M_F_L"]
                 signal.update(margin_probe=relative_difference(v, t), margin_V=v, margin_L=t)
 
@@ -223,6 +225,10 @@ def run_seed(model, initial, domains, seed, device, out):
             v, t = drift(reserve[0], after[0]), drift(reserve[1], after[1])
             signal.update(drift=relative_difference(v, t) if v is not None and t is not None else None,
                           drift_V=v, drift_L=t)
+            if reserve_size == 256:
+                diagnostic, _ = swap(reserve, after, old_indices["reserve"], pair)
+                signal.update(reserve_delta=diagnostic["F_V"] - diagnostic["F_L"],
+                              reserve_V=diagnostic["F_V"], reserve_L=diagnostic["F_L"])
             measured = pack(model, old, old.test, old_indices["test"], device)
             labels, _ = swap(reference, measured, old_indices["test"], pair)
             result = {k: labels[k] for k in ("total", "F_V", "F_L", "A_pp", "A_pf", "A_fp", "A_ff")}
@@ -234,7 +240,7 @@ def run_seed(model, initial, domains, seed, device, out):
     model.load_state_dict(initial, strict=True)
 
 
-def main():
+def main(data_builder=build_data, reserve_size=64):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
@@ -245,6 +251,8 @@ def main():
         sha = file_digest(handle, "sha256").hexdigest()
     spec = {"base_sha256": sha, "device": args.device, "torch": str(torch.__version__),
             "open_clip": open_clip.__version__, "data": str(args.data.resolve())}
+    if reserve_size != 64:
+        spec["reserve_size"] = reserve_size
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = args.output / "manifest.json"
     if manifest.exists() and json.loads(manifest.read_text()) != spec:
@@ -259,9 +267,9 @@ def main():
     initial["logit_scale"] = torch.tensor(np.log(100), dtype=torch.float32)
     model.load_state_dict(initial, strict=True)
     model.to(args.device).eval()
-    domains = build_data(args.data, preprocess, open_clip.get_tokenizer("ViT-B-32"), args.device)
+    domains = data_builder(args.data, preprocess, open_clip.get_tokenizer("ViT-B-32"), args.device)
     for seed in (0, 1, 2):
-        run_seed(model, initial, domains, seed, args.device, args.output)
+        run_seed(model, initial, domains, seed, args.device, args.output, reserve_size)
 
 
 if __name__ == "__main__":
