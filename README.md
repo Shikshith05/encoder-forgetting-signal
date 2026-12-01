@@ -63,3 +63,5 @@ See the [new research experiment](experiments/encoder_specific_signal_methods/RE
 [Encoder-specific checkpoint release under a forgetting budget](experiments/encoder_release_gate/README.md)
 
 [Label-efficient encoder attribution audit](experiments/disagreement_audit/README.md)
+
+[Sequential encoder dominance audit](experiments/sequential_encoder_audit/README.md)
