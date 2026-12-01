@@ -65,3 +65,5 @@ See the [new research experiment](experiments/encoder_specific_signal_methods/RE
 [Label-efficient encoder attribution audit](experiments/disagreement_audit/README.md)
 
 [Sequential encoder dominance audit](experiments/sequential_encoder_audit/README.md)
+
+[Audit meaningful encoder dominance within a user-set tolerance](experiments/practical_encoder_audit/README.md)

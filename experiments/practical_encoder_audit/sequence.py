@@ -75,7 +75,11 @@ def inspect(scores, stratum_size, pool_size, margin=DEFAULT_MARGIN_PP):
     next_batch = None
     if verdict == "inconclusive":
         next_batch = looks[looks.index(labeled) + 1] - labeled
-    point = (100 * (plus - minus) * stratum_size / (pool_size * labeled)) if labeled else None
+    point = None
+    if labeled:
+        point = 100 * (plus - minus) * stratum_size / (pool_size * labeled)
+    elif not stratum_size:
+        point = 0.0
     return {"signed_pp": point, "lower_pp": low_pp, "upper_pp": high_pp,
             "labels": labeled, "verdict": verdict, "next_batch": next_batch,
             "census": labeled == stratum_size, "margin_pp": margin}

@@ -37,7 +37,7 @@ def request(args):
     print(first_path)
 
 
-def score(args):
+def score(args, decide=decision):
     saved = json.loads((args.audit / "plan.json").read_text())
     sample = saved["sample"]
     labels = {}
@@ -53,7 +53,7 @@ def score(args):
         raise ValueError("Return the completed annotation batches in the planned sequence.")
     values = [int(row["pf"] == labels[row["image_id"]]) - int(row["fp"] == labels[row["image_id"]])
               for row in prefix]
-    result = decision(values, len(sample), saved["pool_size"])
+    result = decide(values, len(sample), saved["pool_size"], **saved.get("decision_options", {}))
     if result["next_batch"] is not None:
         next_count = observed + result["next_batch"]
         path = args.audit / f"requests-{next_count}.csv"
