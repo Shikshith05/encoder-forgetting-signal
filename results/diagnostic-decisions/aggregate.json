@@ -1,0 +1,2280 @@
+{
+  "n": 90,
+  "cohorts": {
+    "pooled": {
+      "shared": {
+        "utility": 18.214761731012302,
+        "new_gain": 18.352864583333332,
+        "old_loss": 1.1197916666666667,
+        "flips": 3.159885180055532,
+        "violations": 0.06666666666666667,
+        "release": 0.6,
+        "safe_gain": 15.182291666666666,
+        "regret": 15.899897755789523
+      },
+      "vision-damped": {
+        "utility": 23.502204275434497,
+        "new_gain": 23.75,
+        "old_loss": 1.5364583333333333,
+        "flips": 5.137427963952342,
+        "violations": 0.14444444444444443,
+        "release": 0.8444444444444444,
+        "safe_gain": 19.249131944444443,
+        "regret": 10.612455211367328
+      },
+      "text-damped": {
+        "utility": 25.100634251615723,
+        "new_gain": 25.25824652777778,
+        "old_loss": 1.2326388888888888,
+        "flips": 4.913799429897352,
+        "violations": 0.06666666666666667,
+        "release": 0.9555555555555556,
+        "safe_gain": 22.45659722222222,
+        "regret": 9.0140252351861
+      },
+      "signed": {
+        "utility": 24.8876812589032,
+        "new_gain": 25.00434027777778,
+        "old_loss": 1.1935763888888888,
+        "flips": 4.8379078403328135,
+        "violations": 0.07777777777777778,
+        "release": 0.9,
+        "safe_gain": 21.842447916666668,
+        "regret": 9.226978227898627
+      },
+      "counterfactual": {
+        "utility": 23.638620226025175,
+        "new_gain": 23.74782986111111,
+        "old_loss": 1.1436631944444444,
+        "flips": 4.516486720710716,
+        "violations": 0.05555555555555555,
+        "release": 0.8888888888888888,
+        "safe_gain": 21.15451388888889,
+        "regret": 10.476039260776652
+      },
+      "uniform-family": {
+        "utility": 22.272533419354172,
+        "new_gain": 22.453703703703702,
+        "old_loss": 1.2962962962962963,
+        "flips": 4.403704191301742,
+        "violations": 0.09259259259259257,
+        "release": 0.8,
+        "safe_gain": 18.962673611111107,
+        "regret": 11.842126067447651
+      },
+      "all-families": {
+        "utility": 27.569527140071386,
+        "new_gain": 27.957899305555557,
+        "old_loss": 1.7035590277777777,
+        "flips": 6.266595821419104,
+        "violations": 0.18888888888888888,
+        "release": 0.9666666666666667,
+        "safe_gain": 20.813802083333332,
+        "regret": 6.545132346730438
+      },
+      "protected-retraining": {
+        "utility": 44.97612847222222,
+        "new_gain": 44.97612847222222,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 44.97612847222222
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 34.11465948680182
+      },
+      "full-update": {
+        "utility": -51.36864222129718,
+        "new_gain": 44.743923611111114,
+        "old_loss": 41.44965277777778,
+        "flips": 69.52845835844519,
+        "violations": 0.9888888888888889,
+        "release": 1.0,
+        "safe_gain": 0.3298611111111111,
+        "regret": 85.483301708099
+      }
+    },
+    "source:CIFAR100": {
+      "shared": {
+        "utility": 11.106770833333334,
+        "new_gain": 11.106770833333334,
+        "old_loss": 0.6380208333333334,
+        "flips": 2.93645452637287,
+        "violations": 0.0,
+        "release": 0.5333333333333333,
+        "safe_gain": 11.106770833333334,
+        "regret": 18.827910049189203
+      },
+      "vision-damped": {
+        "utility": 21.92952215608466,
+        "new_gain": 21.940104166666668,
+        "old_loss": 1.2630208333333333,
+        "flips": 5.696348073510036,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 20.846354166666668,
+        "regret": 8.005158726437882
+      },
+      "text-damped": {
+        "utility": 19.9609375,
+        "new_gain": 19.9609375,
+        "old_loss": 0.6380208333333334,
+        "flips": 4.409623077532805,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 19.9609375,
+        "regret": 9.973743382522537
+      },
+      "signed": {
+        "utility": 22.21598048941799,
+        "new_gain": 22.2265625,
+        "old_loss": 1.1458333333333333,
+        "flips": 5.531393082605067,
+        "violations": 0.06666666666666667,
+        "release": 1.0,
+        "safe_gain": 21.1328125,
+        "regret": 7.718700393104549
+      },
+      "counterfactual": {
+        "utility": 20.7421875,
+        "new_gain": 20.7421875,
+        "old_loss": 0.7291666666666666,
+        "flips": 4.68631002984504,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 20.7421875,
+        "regret": 9.192493382522537
+      },
+      "uniform-family": {
+        "utility": 17.665743496472665,
+        "new_gain": 17.669270833333332,
+        "old_loss": 0.8463541666666667,
+        "flips": 4.347475225805238,
+        "violations": 0.02222222222222222,
+        "release": 0.8222222222222221,
+        "safe_gain": 17.3046875,
+        "regret": 12.268937386049876
+      },
+      "all-families": {
+        "utility": 23.986813822751326,
+        "new_gain": 23.997395833333332,
+        "old_loss": 1.1588541666666667,
+        "flips": 5.913489188870145,
+        "violations": 0.06666666666666667,
+        "release": 1.0,
+        "safe_gain": 22.903645833333332,
+        "regret": 5.947867059771213
+      },
+      "protected-retraining": {
+        "utility": 39.205729166666664,
+        "new_gain": 39.205729166666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 39.205729166666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 29.93468088252253
+      },
+      "full-update": {
+        "utility": -65.1391043499876,
+        "new_gain": 38.541666666666664,
+        "old_loss": 43.0078125,
+        "flips": 75.67295851665428,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 95.07378523251013
+      }
+    },
+    "target:CIFAR100": {
+      "shared": {
+        "utility": 21.25,
+        "new_gain": 21.25,
+        "old_loss": 0.9895833333333334,
+        "flips": 3.671426568078934,
+        "violations": 0.0,
+        "release": 0.7333333333333333,
+        "safe_gain": 21.25,
+        "regret": 12.942107573817207
+      },
+      "vision-damped": {
+        "utility": 24.271400693880125,
+        "new_gain": 24.466145833333332,
+        "old_loss": 1.0677083333333333,
+        "flips": 5.118518774213951,
+        "violations": 0.13333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 19.244791666666668,
+        "regret": 9.920706879937086
+      },
+      "text-damped": {
+        "utility": 26.33934820647419,
+        "new_gain": 26.458333333333332,
+        "old_loss": 1.2239583333333333,
+        "flips": 5.7286052292046525,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 21.6015625,
+        "regret": 7.852759367343018
+      },
+      "signed": {
+        "utility": 26.504921308490797,
+        "new_gain": 26.692708333333332,
+        "old_loss": 1.3151041666666667,
+        "flips": 6.192235826442106,
+        "violations": 0.2,
+        "release": 1.0,
+        "safe_gain": 19.270833333333332,
+        "regret": 7.687186265326413
+      },
+      "counterfactual": {
+        "utility": 24.54247320647419,
+        "new_gain": 24.661458333333332,
+        "old_loss": 1.3411458333333333,
+        "flips": 5.307426731095123,
+        "violations": 0.13333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 19.8046875,
+        "regret": 9.64963436734302
+      },
+      "uniform-family": {
+        "utility": 23.953582966784772,
+        "new_gain": 24.058159722222225,
+        "old_loss": 1.09375,
+        "flips": 4.839516857165846,
+        "violations": 0.08888888888888888,
+        "release": 0.8888888888888888,
+        "safe_gain": 20.69878472222222,
+        "regret": 10.23852460703244
+      },
+      "all-families": {
+        "utility": 28.657056539807524,
+        "new_gain": 28.776041666666668,
+        "old_loss": 1.5494791666666667,
+        "flips": 6.493199509463538,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 23.919270833333332,
+        "regret": 5.535051034009685
+      },
+      "protected-retraining": {
+        "utility": 43.033854166666664,
+        "new_gain": 43.033854166666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 43.033854166666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 34.19210757381721
+      },
+      "full-update": {
+        "utility": -32.666412435076765,
+        "new_gain": 42.9296875,
+        "old_loss": 31.848958333333332,
+        "flips": 57.940413424631515,
+        "violations": 0.9333333333333333,
+        "release": 1.0,
+        "safe_gain": 1.9791666666666667,
+        "regret": 66.85852000889398
+      }
+    },
+    "without:CIFAR100": {
+      "shared": {
+        "utility": 19.23294988818512,
+        "new_gain": 19.440104166666668,
+        "old_loss": 1.2727864583333333,
+        "flips": 3.087857496470347,
+        "violations": 0.1,
+        "release": 0.5833333333333334,
+        "safe_gain": 14.684244791666666,
+        "regret": 15.907342227932679
+      },
+      "vision-damped": {
+        "utility": 23.703075700660552,
+        "new_gain": 24.0234375,
+        "old_loss": 1.7220052083333333,
+        "flips": 5.002425233997515,
+        "violations": 0.16666666666666666,
+        "release": 0.8,
+        "safe_gain": 18.850911458333332,
+        "regret": 11.43721641545725
+      },
+      "text-damped": {
+        "utility": 26.07587995080504,
+        "new_gain": 26.282552083333332,
+        "old_loss": 1.3834635416666667,
+        "flips": 4.8361420681616645,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 23.294270833333332,
+        "regret": 9.064412165312762
+      },
+      "signed": {
+        "utility": 25.1512964388776,
+        "new_gain": 25.276692708333332,
+        "old_loss": 1.1751302083333333,
+        "flips": 4.325954533237427,
+        "violations": 0.05,
+        "release": 0.85,
+        "safe_gain": 22.662760416666668,
+        "regret": 9.9889956772402
+      },
+      "counterfactual": {
+        "utility": 24.136765162419216,
+        "new_gain": 24.270833333333332,
+        "old_loss": 1.1979166666666667,
+        "flips": 4.276295890831035,
+        "violations": 0.05,
+        "release": 0.85,
+        "safe_gain": 21.595052083333332,
+        "regret": 11.003526953698586
+      },
+      "uniform-family": {
+        "utility": 23.0039685132169,
+        "new_gain": 23.248697916666668,
+        "old_loss": 1.459418402777778,
+        "flips": 4.308808266209843,
+        "violations": 0.11111111111111112,
+        "release": 0.7722222222222221,
+        "safe_gain": 18.94314236111111,
+        "regret": 12.136323602900896
+      },
+      "all-families": {
+        "utility": 28.19332311946737,
+        "new_gain": 28.743489583333332,
+        "old_loss": 1.8782552083333333,
+        "flips": 6.298221557545234,
+        "violations": 0.23333333333333334,
+        "release": 0.95,
+        "safe_gain": 19.514973958333332,
+        "regret": 6.946968996650432
+      },
+      "protected-retraining": {
+        "utility": 46.904296875,
+        "new_gain": 46.904296875,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 46.904296875
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 35.1402921161178
+      },
+      "full-update": {
+        "utility": -52.60158413567967,
+        "new_gain": 46.748046875,
+        "old_loss": 43.460286458333336,
+        "flips": 70.88934455234634,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 87.74187625179748
+      }
+    },
+    "source:EMNISTLetters": {
+      "shared": {
+        "utility": 27.950328657185,
+        "new_gain": 28.515625,
+        "old_loss": 2.7213541666666665,
+        "flips": 6.326212556238896,
+        "violations": 0.2,
+        "release": 1.0,
+        "safe_gain": 20.4296875,
+        "regret": 5.721080417380626
+      },
+      "vision-damped": {
+        "utility": 29.31269434079602,
+        "new_gain": 29.505208333333332,
+        "old_loss": 3.2161458333333335,
+        "flips": 6.525993436967976,
+        "violations": 0.2,
+        "release": 0.9333333333333333,
+        "safe_gain": 24.661458333333332,
+        "regret": 4.358714733769606
+      },
+      "text-damped": {
+        "utility": 30.3515625,
+        "new_gain": 30.3515625,
+        "old_loss": 2.3958333333333335,
+        "flips": 6.131633780799716,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 30.3515625,
+        "regret": 3.319846574565626
+      },
+      "signed": {
+        "utility": 29.908854166666668,
+        "new_gain": 29.908854166666668,
+        "old_loss": 2.4739583333333335,
+        "flips": 6.1169275269363075,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 29.908854166666668,
+        "regret": 3.7625549078989593
+      },
+      "counterfactual": {
+        "utility": 30.15625,
+        "new_gain": 30.15625,
+        "old_loss": 2.4609375,
+        "flips": 6.06570625218562,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 30.15625,
+        "regret": 3.515159074565626
+      },
+      "uniform-family": {
+        "utility": 29.204861832660338,
+        "new_gain": 29.45746527777778,
+        "old_loss": 2.7777777777777777,
+        "flips": 6.327946591335529,
+        "violations": 0.13333333333333333,
+        "release": 0.9777777777777777,
+        "safe_gain": 25.147569444444443,
+        "regret": 4.466547241905286
+      },
+      "all-families": {
+        "utility": 32.24199532385167,
+        "new_gain": 32.8125,
+        "old_loss": 3.828125,
+        "flips": 8.11388094935066,
+        "violations": 0.26666666666666666,
+        "release": 1.0,
+        "safe_gain": 23.333333333333332,
+        "regret": 1.429413750713959
+      },
+      "protected-retraining": {
+        "utility": 43.502604166666664,
+        "new_gain": 43.502604166666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 43.502604166666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 33.67140907456563
+      },
+      "full-update": {
+        "utility": -60.69809906856933,
+        "new_gain": 42.877604166666664,
+        "old_loss": 51.705729166666664,
+        "flips": 66.86997406856933,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 94.36950814313495
+      }
+    },
+    "target:EMNISTLetters": {
+      "shared": {
+        "utility": 7.682291666666667,
+        "new_gain": 7.682291666666667,
+        "old_loss": 0.4296875,
+        "flips": 0.5296358660304595,
+        "violations": 0.0,
+        "release": 0.2,
+        "safe_gain": 7.682291666666667,
+        "regret": 34.008954132522206
+      },
+      "vision-damped": {
+        "utility": 20.683101851851852,
+        "new_gain": 20.755208333333332,
+        "old_loss": 0.8072916666666666,
+        "flips": 3.7970543248517514,
+        "violations": 0.13333333333333333,
+        "release": 0.6666666666666666,
+        "safe_gain": 17.1484375,
+        "regret": 21.00814394733702
+      },
+      "text-damped": {
+        "utility": 24.543238735783024,
+        "new_gain": 24.986979166666668,
+        "old_loss": 1.0416666666666667,
+        "flips": 4.491797771275714,
+        "violations": 0.06666666666666667,
+        "release": 0.8666666666666667,
+        "safe_gain": 23.75,
+        "regret": 17.148007063405842
+      },
+      "signed": {
+        "utility": 23.450520833333332,
+        "new_gain": 23.450520833333332,
+        "old_loss": 0.46875,
+        "flips": 3.53043145557869,
+        "violations": 0.0,
+        "release": 0.8,
+        "safe_gain": 23.450520833333332,
+        "regret": 18.240724965855534
+      },
+      "counterfactual": {
+        "utility": 21.640625,
+        "new_gain": 21.640625,
+        "old_loss": 0.5598958333333334,
+        "flips": 3.221551146698381,
+        "violations": 0.0,
+        "release": 0.7333333333333333,
+        "safe_gain": 21.640625,
+        "regret": 20.050620799188874
+      },
+      "uniform-family": {
+        "utility": 17.63621075143385,
+        "new_gain": 17.808159722222225,
+        "old_loss": 0.7595486111111112,
+        "flips": 2.9394959873859747,
+        "violations": 0.06666666666666667,
+        "release": 0.5777777777777777,
+        "safe_gain": 16.19357638888889,
+        "regret": 24.055035047755023
+      },
+      "all-families": {
+        "utility": 26.658632254301544,
+        "new_gain": 27.174479166666668,
+        "old_loss": 1.1979166666666667,
+        "flips": 5.589074810513767,
+        "violations": 0.2,
+        "release": 0.9333333333333333,
+        "safe_gain": 22.330729166666668,
+        "regret": 15.032613544887324
+      },
+      "protected-retraining": {
+        "utility": 60.364583333333336,
+        "new_gain": 60.364583333333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 60.364583333333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 41.69124579918887
+      },
+      "full-update": {
+        "utility": -42.81898604922715,
+        "new_gain": 60.455729166666664,
+        "old_loss": 43.450520833333336,
+        "flips": 74.82419438256048,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 84.510231848416
+      }
+    },
+    "without:EMNISTLetters": {
+      "shared": {
+        "utility": 18.413987515555537,
+        "new_gain": 18.479817708333332,
+        "old_loss": 0.8919270833333334,
+        "flips": 3.02586566451596,
+        "violations": 0.05,
+        "release": 0.6,
+        "safe_gain": 15.745442708333334,
+        "regret": 13.917337996208577
+      },
+      "vision-damped": {
+        "utility": 22.75435736498978,
+        "new_gain": 23.059895833333332,
+        "old_loss": 1.298828125,
+        "flips": 5.12538000547358,
+        "violations": 0.13333333333333333,
+        "release": 0.8666666666666667,
+        "safe_gain": 18.421223958333332,
+        "regret": 9.576968146774337
+      },
+      "text-damped": {
+        "utility": 23.927251068477833,
+        "new_gain": 24.052734375,
+        "old_loss": 0.9895833333333334,
+        "flips": 4.714841256827171,
+        "violations": 0.08333333333333333,
+        "release": 0.9666666666666667,
+        "safe_gain": 20.159505208333332,
+        "regret": 8.40407444328628
+      },
+      "signed": {
+        "utility": 23.9916781383548,
+        "new_gain": 24.166666666666668,
+        "old_loss": 1.0546875,
+        "flips": 4.845022014870471,
+        "violations": 0.11666666666666667,
+        "release": 0.9,
+        "safe_gain": 19.423828125,
+        "regret": 8.339647373409315
+      },
+      "counterfactual": {
+        "utility": 22.508711589037762,
+        "new_gain": 22.672526041666668,
+        "old_loss": 0.9602864583333334,
+        "flips": 4.452915731345074,
+        "violations": 0.08333333333333333,
+        "release": 0.9,
+        "safe_gain": 18.782552083333332,
+        "regret": 9.822613922726353
+      },
+      "uniform-family": {
+        "utility": 21.698531983007715,
+        "new_gain": 21.864149305555554,
+        "old_loss": 1.060112847222222,
+        "flips": 4.288695642272236,
+        "violations": 0.08888888888888888,
+        "release": 0.8111111111111111,
+        "safe_gain": 18.108723958333332,
+        "regret": 10.632793528756398
+      },
+      "all-families": {
+        "utility": 26.629133815568775,
+        "new_gain": 26.940104166666668,
+        "old_loss": 1.298828125,
+        "flips": 5.9741547921625475,
+        "violations": 0.16666666666666666,
+        "release": 0.9666666666666667,
+        "safe_gain": 19.8046875,
+        "regret": 5.702191696195334
+      },
+      "protected-retraining": {
+        "utility": 41.497395833333336,
+        "new_gain": 41.497395833333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 41.497395833333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 32.33132551176411
+      },
+      "full-update": {
+        "utility": -51.17369205249665,
+        "new_gain": 41.282552083333336,
+        "old_loss": 38.385416666666664,
+        "flips": 68.86914542488535,
+        "violations": 0.9833333333333333,
+        "release": 1.0,
+        "safe_gain": 0.4947916666666667,
+        "regret": 83.50501756426077
+      }
+    },
+    "source:FER2013": {
+      "shared": {
+        "utility": 7.817189353499407,
+        "new_gain": 7.838541666666667,
+        "old_loss": 0.3776041666666667,
+        "flips": 1.9644860925999714,
+        "violations": 0.06666666666666667,
+        "release": 0.26666666666666666,
+        "safe_gain": 5.625,
+        "regret": 28.30414258913281
+      },
+      "vision-damped": {
+        "utility": 20.37390643534994,
+        "new_gain": 20.442708333333332,
+        "old_loss": -0.1171875,
+        "flips": 4.434888735701198,
+        "violations": 0.06666666666666667,
+        "release": 0.8,
+        "safe_gain": 17.877604166666668,
+        "regret": 15.747425507282276
+      },
+      "text-damped": {
+        "utility": 24.778645833333332,
+        "new_gain": 24.778645833333332,
+        "old_loss": -0.1953125,
+        "flips": 4.620575722435657,
+        "violations": 0.0,
+        "release": 0.9333333333333333,
+        "safe_gain": 24.778645833333332,
+        "regret": 11.342686109298885
+      },
+      "signed": {
+        "utility": 23.329635602016605,
+        "new_gain": 23.3984375,
+        "old_loss": -0.20833333333333334,
+        "flips": 4.727424223294766,
+        "violations": 0.06666666666666667,
+        "release": 0.8666666666666667,
+        "safe_gain": 20.833333333333332,
+        "regret": 12.791696340615609
+      },
+      "counterfactual": {
+        "utility": 18.684895833333332,
+        "new_gain": 18.684895833333332,
+        "old_loss": 0.24739583333333334,
+        "flips": 3.8911846590621852,
+        "violations": 0.0,
+        "release": 0.7333333333333333,
+        "safe_gain": 18.684895833333332,
+        "regret": 17.436436109298885
+      },
+      "uniform-family": {
+        "utility": 17.656580540727557,
+        "new_gain": 17.686631944444443,
+        "old_loss": 0.021701388888888885,
+        "flips": 3.6733168502456084,
+        "violations": 0.04444444444444444,
+        "release": 0.6666666666666666,
+        "safe_gain": 16.093749999999996,
+        "regret": 18.46475140190466
+      },
+      "all-families": {
+        "utility": 25.929168520166073,
+        "new_gain": 25.950520833333332,
+        "old_loss": -0.1171875,
+        "flips": 5.337515547412815,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 23.736979166666668,
+        "regret": 10.192163422466141
+      },
+      "protected-retraining": {
+        "utility": 44.231770833333336,
+        "new_gain": 44.231770833333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 44.231770833333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 36.12133194263222
+      },
+      "full-update": {
+        "utility": -39.30397791839619,
+        "new_gain": 44.088541666666664,
+        "old_loss": 28.098958333333332,
+        "flips": 70.29356125172951,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 75.4253098610284
+      }
+    },
+    "target:FER2013": {
+      "shared": {
+        "utility": 22.352950962325963,
+        "new_gain": 22.421875,
+        "old_loss": 1.09375,
+        "flips": 3.3939506323682376,
+        "violations": 0.06666666666666667,
+        "release": 0.8,
+        "safe_gain": 19.557291666666668,
+        "regret": 7.642649669181666
+      },
+      "vision-damped": {
+        "utility": 26.075882990722242,
+        "new_gain": 26.184895833333332,
+        "old_loss": 2.2265625,
+        "flips": 6.011074300778702,
+        "violations": 0.13333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 21.9921875,
+        "regret": 3.919717640785387
+      },
+      "text-damped": {
+        "utility": 26.324987696850393,
+        "new_gain": 26.393229166666668,
+        "old_loss": 1.7447916666666667,
+        "flips": 5.506288864720686,
+        "violations": 0.06666666666666667,
+        "release": 1.0,
+        "safe_gain": 24.635416666666668,
+        "regret": 3.670612934657235
+      },
+      "signed": {
+        "utility": 25.899045822397202,
+        "new_gain": 25.950520833333332,
+        "old_loss": 1.7838541666666667,
+        "flips": 5.218236181281183,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 24.440104166666668,
+        "regret": 4.096554809110428
+      },
+      "counterfactual": {
+        "utility": 25.76509186351706,
+        "new_gain": 25.833333333333332,
+        "old_loss": 1.6536458333333333,
+        "flips": 5.264274414540204,
+        "violations": 0.06666666666666667,
+        "release": 1.0,
+        "safe_gain": 24.075520833333332,
+        "regret": 4.230508767990568
+      },
+      "uniform-family": {
+        "utility": 24.917940549966204,
+        "new_gain": 25.0,
+        "old_loss": 1.6883680555555558,
+        "flips": 4.970437932622542,
+        "violations": 0.08888888888888888,
+        "release": 0.9111111111111111,
+        "safe_gain": 22.061631944444443,
+        "regret": 5.077660081541429
+      },
+      "all-families": {
+        "utility": 27.545126159176355,
+        "new_gain": 27.682291666666668,
+        "old_loss": 1.8229166666666667,
+        "flips": 6.041693634302592,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 23.059895833333332,
+        "regret": 2.4504744723312726
+      },
+      "protected-retraining": {
+        "utility": 34.2578125,
+        "new_gain": 34.2578125,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 34.2578125
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 29.995600631507628
+      },
+      "full-update": {
+        "utility": -38.66472266848087,
+        "new_gain": 33.502604166666664,
+        "old_loss": 32.369791666666664,
+        "flips": 54.79753516848087,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 68.6603232999885
+      }
+    },
+    "without:FER2013": {
+      "shared": {
+        "utility": 19.779607517562113,
+        "new_gain": 19.964192708333332,
+        "old_loss": 1.3118489583333333,
+        "flips": 3.400218588841246,
+        "violations": 0.06666666666666667,
+        "release": 0.6333333333333333,
+        "safe_gain": 16.477864583333332,
+        "regret": 14.863148569105665
+      },
+      "vision-damped": {
+        "utility": 23.640859056633698,
+        "new_gain": 23.968098958333332,
+        "old_loss": 1.77734375,
+        "flips": 5.0946511868085365,
+        "violations": 0.16666666666666666,
+        "release": 0.8333333333333334,
+        "safe_gain": 18.90625,
+        "regret": 11.001897030034078
+      },
+      "text-damped": {
+        "utility": 24.875042994877656,
+        "new_gain": 25.094401041666668,
+        "old_loss": 1.4615885416666667,
+        "flips": 4.838982998056943,
+        "violations": 0.08333333333333333,
+        "release": 0.95,
+        "safe_gain": 21.331380208333332,
+        "regret": 9.767713091790117
+      },
+      "signed": {
+        "utility": 25.024351532251345,
+        "new_gain": 25.169270833333332,
+        "old_loss": 1.396484375,
+        "flips": 4.770446659355233,
+        "violations": 0.08333333333333333,
+        "release": 0.9,
+        "safe_gain": 21.4453125,
+        "regret": 9.61840455441643
+      },
+      "counterfactual": {
+        "utility": 24.345433414825163,
+        "new_gain": 24.4921875,
+        "old_loss": 1.240234375,
+        "flips": 4.485865312665478,
+        "violations": 0.06666666666666667,
+        "release": 0.9,
+        "safe_gain": 21.041666666666668,
+        "regret": 10.297322671842611
+      },
+      "uniform-family": {
+        "utility": 22.765169856357822,
+        "new_gain": 23.008897569444446,
+        "old_loss": 1.5169270833333333,
+        "flips": 4.444617591235574,
+        "violations": 0.10555555555555556,
+        "release": 0.8055555555555557,
+        "safe_gain": 18.905164930555554,
+        "regret": 11.877586230309953
+      },
+      "all-families": {
+        "utility": 27.98571704027147,
+        "new_gain": 28.528645833333332,
+        "old_loss": 2.12890625,
+        "flips": 6.5550914366998025,
+        "violations": 0.23333333333333334,
+        "release": 0.9666666666666667,
+        "safe_gain": 19.521484375,
+        "regret": 6.657039046396301
+      },
+      "protected-retraining": {
+        "utility": 47.841796875,
+        "new_gain": 47.841796875,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 47.841796875
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 34.642756086667774
+      },
+      "full-update": {
+        "utility": -57.56078818522651,
+        "new_gain": 47.718098958333336,
+        "old_loss": 47.057291666666664,
+        "flips": 73.01991343261518,
+        "violations": 0.9833333333333333,
+        "release": 1.0,
+        "safe_gain": 0.4947916666666667,
+        "regret": 92.20354427189427
+      }
+    },
+    "source:OrganCMNIST": {
+      "shared": {
+        "utility": 25.255208333333332,
+        "new_gain": 25.260416666666668,
+        "old_loss": 1.4583333333333333,
+        "flips": 4.684757147292072,
+        "violations": 0.06666666666666667,
+        "release": 0.6666666666666666,
+        "safe_gain": 20.221354166666668,
+        "regret": 13.4107093405159
+      },
+      "vision-damped": {
+        "utility": 25.58340918070725,
+        "new_gain": 26.2109375,
+        "old_loss": 2.3697916666666665,
+        "flips": 6.102926650297745,
+        "violations": 0.26666666666666666,
+        "release": 0.7333333333333333,
+        "safe_gain": 13.098958333333334,
+        "regret": 13.082508493141985
+      },
+      "text-damped": {
+        "utility": 28.559534676361018,
+        "new_gain": 29.505208333333332,
+        "old_loss": 2.9036458333333335,
+        "flips": 8.049840544125532,
+        "violations": 0.4,
+        "release": 1.0,
+        "safe_gain": 12.6953125,
+        "regret": 10.106382997488216
+      },
+      "signed": {
+        "utility": 27.322138128651254,
+        "new_gain": 27.942708333333332,
+        "old_loss": 2.1484375,
+        "flips": 6.212146868738182,
+        "violations": 0.3333333333333333,
+        "release": 0.8,
+        "safe_gain": 12.630208333333334,
+        "regret": 11.343779545197979
+      },
+      "counterfactual": {
+        "utility": 27.32651302281771,
+        "new_gain": 27.981770833333332,
+        "old_loss": 2.0963541666666665,
+        "flips": 6.177574577371376,
+        "violations": 0.3333333333333333,
+        "release": 0.8,
+        "safe_gain": 12.421875,
+        "regret": 11.339404651031522
+      },
+      "uniform-family": {
+        "utility": 26.46605073013387,
+        "new_gain": 26.992187499999996,
+        "old_loss": 2.243923611111111,
+        "flips": 6.2791747805717835,
+        "violations": 0.24444444444444444,
+        "release": 0.8,
+        "safe_gain": 15.338541666666666,
+        "regret": 12.19986694371537
+      },
+      "all-families": {
+        "utility": 32.78902259193407,
+        "new_gain": 33.893229166666664,
+        "old_loss": 3.5677083333333335,
+        "flips": 9.273276324330425,
+        "violations": 0.4666666666666667,
+        "release": 1.0,
+        "safe_gain": 12.057291666666666,
+        "regret": 5.876895081915165
+      },
+      "protected-retraining": {
+        "utility": 53.893229166666664,
+        "new_gain": 53.893229166666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 53.893229166666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 38.665917673849236
+      },
+      "full-update": {
+        "utility": -67.73291978875623,
+        "new_gain": 53.880208333333336,
+        "old_loss": 55.885416666666664,
+        "flips": 80.7277114554229,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 106.3988374626055
+      }
+    },
+    "target:OrganCMNIST": {
+      "shared": {
+        "utility": 12.7734375,
+        "new_gain": 12.7734375,
+        "old_loss": 0.7552083333333334,
+        "flips": 1.848040428920107,
+        "violations": 0.0,
+        "release": 0.4666666666666667,
+        "safe_gain": 12.7734375,
+        "regret": 24.371756077410474
+      },
+      "vision-damped": {
+        "utility": 19.672698860288236,
+        "new_gain": 20.1171875,
+        "old_loss": 1.2239583333333333,
+        "flips": 4.874386526741136,
+        "violations": 0.13333333333333333,
+        "release": 0.8,
+        "safe_gain": 18.3984375,
+        "regret": 17.47249471712224
+      },
+      "text-damped": {
+        "utility": 21.184895833333332,
+        "new_gain": 21.184895833333332,
+        "old_loss": 1.0286458333333333,
+        "flips": 4.25658761259457,
+        "violations": 0.0,
+        "release": 0.8666666666666667,
+        "safe_gain": 21.184895833333332,
+        "regret": 15.960297744077142
+      },
+      "signed": {
+        "utility": 22.734375,
+        "new_gain": 22.734375,
+        "old_loss": 0.9114583333333334,
+        "flips": 4.364201828054464,
+        "violations": 0.0,
+        "release": 0.8666666666666667,
+        "safe_gain": 22.734375,
+        "regret": 14.410818577410476
+      },
+      "counterfactual": {
+        "utility": 19.661458333333332,
+        "new_gain": 19.661458333333332,
+        "old_loss": 0.8854166666666666,
+        "flips": 4.110399245636587,
+        "violations": 0.0,
+        "release": 0.8666666666666667,
+        "safe_gain": 19.661458333333332,
+        "regret": 17.483735244077142
+      },
+      "uniform-family": {
+        "utility": 17.87701073120719,
+        "new_gain": 18.025173611111107,
+        "old_loss": 1.0026041666666667,
+        "flips": 3.6596715227519376,
+        "violations": 0.04444444444444444,
+        "release": 0.711111111111111,
+        "safe_gain": 17.452256944444443,
+        "regret": 19.268182846203285
+      },
+      "all-families": {
+        "utility": 25.258195854483922,
+        "new_gain": 25.572916666666668,
+        "old_loss": 1.3020833333333333,
+        "flips": 5.598608662207583,
+        "violations": 0.06666666666666667,
+        "release": 0.8666666666666667,
+        "safe_gain": 24.622395833333332,
+        "regret": 11.886997722926548
+      },
+      "protected-retraining": {
+        "utility": 58.3203125,
+        "new_gain": 58.3203125,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 58.3203125
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 37.145193577410474
+      },
+      "full-update": {
+        "utility": -58.20021253221488,
+        "new_gain": 58.411458333333336,
+        "old_loss": 49.84375,
+        "flips": 81.7679208655482,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 95.34540610962537
+      }
+    },
+    "without:OrganCMNIST": {
+      "shared": {
+        "utility": 17.81498113818512,
+        "new_gain": 18.020833333333332,
+        "old_loss": 1.1263020833333333,
+        "flips": 3.1066283760302533,
+        "violations": 0.08333333333333333,
+        "release": 0.6166666666666667,
+        "safe_gain": 14.524739583333334,
+        "regret": 14.404230279202688
+      },
+      "vision-damped": {
+        "utility": 23.939279402902873,
+        "new_gain": 24.04296875,
+        "old_loss": 1.40625,
+        "flips": 4.961813651668791,
+        "violations": 0.11666666666666667,
+        "release": 0.8833333333333333,
+        "safe_gain": 20.999348958333332,
+        "regret": 8.279932014484935
+      },
+      "text-damped": {
+        "utility": 25.21484375,
+        "new_gain": 25.21484375,
+        "old_loss": 0.8658854166666666,
+        "flips": 4.294092105666004,
+        "violations": 0.0,
+        "release": 0.9666666666666667,
+        "safe_gain": 25.21484375,
+        "regret": 7.004367667387809
+      },
+      "signed": {
+        "utility": 24.81739360619198,
+        "new_gain": 24.837239583333332,
+        "old_loss": 1.025390625,
+        "flips": 4.612774586301059,
+        "violations": 0.03333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 23.922526041666668,
+        "regret": 7.401817811195826
+      },
+      "counterfactual": {
+        "utility": 23.7109375,
+        "new_gain": 23.7109375,
+        "old_loss": 0.9700520833333334,
+        "flips": 4.202736625314085,
+        "violations": 0.0,
+        "release": 0.9166666666666666,
+        "safe_gain": 23.7109375,
+        "regret": 8.508273917387807
+      },
+      "uniform-family": {
+        "utility": 22.323034763696,
+        "new_gain": 22.42621527777778,
+        "old_loss": 1.1328125000000002,
+        "flips": 4.120844711121682,
+        "violations": 0.06666666666666667,
+        "release": 0.8222222222222223,
+        "safe_gain": 20.24631076388889,
+        "regret": 9.896176653691812
+      },
+      "all-families": {
+        "utility": 26.842486098502583,
+        "new_gain": 27.0703125,
+        "old_loss": 1.337890625,
+        "flips": 5.681922485494153,
+        "violations": 0.15,
+        "release": 0.9833333333333333,
+        "safe_gain": 22.05078125,
+        "regret": 5.376725318885227
+      },
+      "protected-retraining": {
+        "utility": 39.410807291666664,
+        "new_gain": 39.410807291666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 39.410807291666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 32.21921141738781
+      },
+      "full-update": {
+        "utility": -45.56968025170299,
+        "new_gain": 39.04296875,
+        "old_loss": 35.7421875,
+        "flips": 63.66877945742501,
+        "violations": 0.9833333333333333,
+        "release": 1.0,
+        "safe_gain": 0.4947916666666667,
+        "regret": 77.78889166909079
+      }
+    },
+    "source:STL10": {
+      "shared": {
+        "utility": 30.0,
+        "new_gain": 30.0,
+        "old_loss": 1.3020833333333333,
+        "flips": 1.640270262848422,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 30.0,
+        "regret": 2.4244791666666665
+      },
+      "vision-damped": {
+        "utility": 27.346354166666668,
+        "new_gain": 27.604166666666668,
+        "old_loss": 2.265625,
+        "flips": 2.613751023901103,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 24.075520833333332,
+        "regret": 5.078125
+      },
+      "text-damped": {
+        "utility": 31.770833333333332,
+        "new_gain": 31.770833333333332,
+        "old_loss": 1.1197916666666667,
+        "flips": 1.4451899732127425,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 31.770833333333332,
+        "regret": 0.6536458333333334
+      },
+      "signed": {
+        "utility": 31.653645833333332,
+        "new_gain": 31.653645833333332,
+        "old_loss": 1.3541666666666667,
+        "flips": 1.7093520311784973,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 31.653645833333332,
+        "regret": 0.7708333333333334
+      },
+      "counterfactual": {
+        "utility": 29.934895833333332,
+        "new_gain": 29.934895833333332,
+        "old_loss": 0.9505208333333334,
+        "flips": 1.2856948863612134,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 29.934895833333332,
+        "regret": 2.4895833333333335
+      },
+      "uniform-family": {
+        "utility": 29.705729166666668,
+        "new_gain": 29.791666666666668,
+        "old_loss": 1.5624999999999998,
+        "flips": 1.899737086654089,
+        "violations": 0.04444444444444444,
+        "release": 1.0,
+        "safe_gain": 28.615451388888893,
+        "regret": 2.71875
+      },
+      "all-families": {
+        "utility": 31.791666666666668,
+        "new_gain": 31.848958333333332,
+        "old_loss": 1.2630208333333333,
+        "flips": 1.577098180167807,
+        "violations": 0.06666666666666667,
+        "release": 1.0,
+        "safe_gain": 29.153645833333332,
+        "regret": 0.6328125
+      },
+      "protected-retraining": {
+        "utility": 32.877604166666664,
+        "new_gain": 32.877604166666664,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 32.877604166666664
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 32.424479166666664
+      },
+      "full-update": {
+        "utility": -43.135921794572305,
+        "new_gain": 32.981770833333336,
+        "old_loss": 44.596354166666664,
+        "flips": 45.714610284127055,
+        "violations": 0.9333333333333333,
+        "release": 1.0,
+        "safe_gain": 1.9791666666666667,
+        "regret": 75.56040096123897
+      }
+    },
+    "target:STL10": {
+      "shared": {
+        "utility": 38.21478349920391,
+        "new_gain": 38.8671875,
+        "old_loss": 2.0833333333333335,
+        "flips": 6.48345738581287,
+        "violations": 0.26666666666666666,
+        "release": 0.8666666666666667,
+        "safe_gain": 24.244791666666668,
+        "regret": 7.1493886179263315
+      },
+      "vision-damped": {
+        "utility": 41.34920375586452,
+        "new_gain": 41.809895833333336,
+        "old_loss": 1.9401041666666667,
+        "flips": 6.676590344678041,
+        "violations": 0.2,
+        "release": 1.0,
+        "safe_gain": 31.770833333333332,
+        "regret": 4.014968361265715
+      },
+      "text-damped": {
+        "utility": 40.53164753725341,
+        "new_gain": 40.846354166666664,
+        "old_loss": 1.4973958333333333,
+        "flips": 5.502124680128246,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 31.888020833333332,
+        "regret": 4.8325245798768295
+      },
+      "signed": {
+        "utility": 39.43514125586452,
+        "new_gain": 39.895833333333336,
+        "old_loss": 2.0833333333333335,
+        "flips": 6.550804181156027,
+        "violations": 0.2,
+        "release": 0.9333333333333333,
+        "safe_gain": 29.856770833333332,
+        "regret": 5.929030861265715
+      },
+      "counterfactual": {
+        "utility": 39.19342711949313,
+        "new_gain": 39.661458333333336,
+        "old_loss": 1.8489583333333333,
+        "flips": 6.105631298709679,
+        "violations": 0.13333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 30.716145833333332,
+        "regret": 6.17074499763711
+      },
+      "uniform-family": {
+        "utility": 40.03187826410728,
+        "new_gain": 40.5078125,
+        "old_loss": 1.8402777777777777,
+        "flips": 6.220724136873053,
+        "violations": 0.2,
+        "release": 0.9555555555555555,
+        "safe_gain": 29.301215277777775,
+        "regret": 5.332293853022959
+      },
+      "all-families": {
+        "utility": 43.97314944144835,
+        "new_gain": 45.104166666666664,
+        "old_loss": 2.7864583333333335,
+        "flips": 8.720974649850643,
+        "violations": 0.4666666666666667,
+        "release": 1.0,
+        "safe_gain": 20.442708333333332,
+        "regret": 1.3910226756818802
+      },
+      "protected-retraining": {
+        "utility": 47.786458333333336,
+        "new_gain": 47.786458333333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 47.786458333333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 45.364172117130245
+      },
+      "full-update": {
+        "utility": -40.387541716134166,
+        "new_gain": 47.591145833333336,
+        "old_loss": 35.729166666666664,
+        "flips": 67.24952088280084,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 85.75171383326442
+      }
+    },
+    "without:STL10": {
+      "shared": {
+        "utility": 10.268446721717478,
+        "new_gain": 10.3125,
+        "old_loss": 0.8333333333333334,
+        "flips": 2.7088958579179754,
+        "violations": 0.03333333333333333,
+        "release": 0.43333333333333335,
+        "safe_gain": 9.212239583333334,
+        "regret": 21.45637968753603
+      },
+      "vision-damped": {
+        "utility": 18.079416932518946,
+        "new_gain": 18.271484375,
+        "old_loss": 1.2532552083333333,
+        "flips": 5.383556603783726,
+        "violations": 0.13333333333333333,
+        "release": 0.7666666666666667,
+        "safe_gain": 14.912109375,
+        "regret": 13.645409476734564
+      },
+      "text-damped": {
+        "utility": 19.575331159776905,
+        "new_gain": 19.733072916666668,
+        "old_loss": 1.1946614583333333,
+        "flips": 5.633870481510782,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 17.770182291666668,
+        "regret": 12.149495249476608
+      },
+      "signed": {
+        "utility": 19.559325116055334,
+        "new_gain": 19.619140625,
+        "old_loss": 0.9309895833333334,
+        "flips": 5.191822707415588,
+        "violations": 0.06666666666666667,
+        "release": 0.8666666666666667,
+        "safe_gain": 17.386067708333332,
+        "regret": 12.16550129319818
+      },
+      "counterfactual": {
+        "utility": 18.175849600831146,
+        "new_gain": 18.22265625,
+        "old_loss": 1.015625,
+        "flips": 4.926898534798352,
+        "violations": 0.05,
+        "release": 0.85,
+        "safe_gain": 16.569010416666668,
+        "regret": 13.548976808422365
+      },
+      "uniform-family": {
+        "utility": 15.974398271337776,
+        "new_gain": 16.10568576388889,
+        "old_loss": 1.09375,
+        "flips": 4.575440981070827,
+        "violations": 0.07777777777777777,
+        "release": 0.7111111111111111,
+        "safe_gain": 13.964843749999998,
+        "regret": 15.750428137915737
+      },
+      "all-families": {
+        "utility": 22.413086683078326,
+        "new_gain": 22.698567708333332,
+        "old_loss": 1.54296875,
+        "flips": 6.825375524624041,
+        "violations": 0.15,
+        "release": 0.95,
+        "safe_gain": 18.821614583333332,
+        "regret": 9.311739726175185
+      },
+      "protected-retraining": {
+        "utility": 47.298177083333336,
+        "new_gain": 47.298177083333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 47.298177083333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 31.724826409253513
+      },
+      "full-update": {
+        "utility": -56.17209745426916,
+        "new_gain": 46.97265625,
+        "old_loss": 42.093098958333336,
+        "flips": 76.05165474593582,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 87.89692386352266
+      }
+    },
+    "source:SVHN": {
+      "shared": {
+        "utility": 7.1590732087227416,
+        "new_gain": 7.395833333333333,
+        "old_loss": 0.22135416666666666,
+        "flips": 1.4071304949809622,
+        "violations": 0.06666666666666667,
+        "release": 0.13333333333333333,
+        "safe_gain": 3.7109375,
+        "regret": 26.71106497185192
+      },
+      "vision-damped": {
+        "utility": 16.467339373002446,
+        "new_gain": 16.796875,
+        "old_loss": 0.22135416666666666,
+        "flips": 5.450659863335987,
+        "violations": 0.13333333333333333,
+        "release": 0.6666666666666666,
+        "safe_gain": 14.934895833333334,
+        "regret": 17.402798807572214
+      },
+      "text-damped": {
+        "utility": 15.182291666666666,
+        "new_gain": 15.182291666666666,
+        "old_loss": 0.5338541666666666,
+        "flips": 4.825933481277662,
+        "violations": 0.0,
+        "release": 0.8,
+        "safe_gain": 15.182291666666666,
+        "regret": 18.687846513908003
+      },
+      "signed": {
+        "utility": 14.895833333333334,
+        "new_gain": 14.895833333333334,
+        "old_loss": 0.24739583333333334,
+        "flips": 4.730203309244061,
+        "violations": 0.0,
+        "release": 0.7333333333333333,
+        "safe_gain": 14.895833333333334,
+        "regret": 18.974304847241335
+      },
+      "counterfactual": {
+        "utility": 14.986979166666666,
+        "new_gain": 14.986979166666666,
+        "old_loss": 0.3776041666666667,
+        "flips": 4.992449919438866,
+        "violations": 0.0,
+        "release": 0.8,
+        "safe_gain": 14.986979166666666,
+        "regret": 18.883159013908003
+      },
+      "uniform-family": {
+        "utility": 12.93623474946395,
+        "new_gain": 13.124999999999998,
+        "old_loss": 0.3255208333333333,
+        "flips": 3.894574613198203,
+        "violations": 0.06666666666666667,
+        "release": 0.5333333333333333,
+        "safe_gain": 11.276041666666666,
+        "regret": 20.933903431110707
+      },
+      "all-families": {
+        "utility": 18.67849591505852,
+        "new_gain": 19.244791666666668,
+        "old_loss": 0.5208333333333334,
+        "flips": 7.384314738382768,
+        "violations": 0.2,
+        "release": 0.8666666666666667,
+        "safe_gain": 13.697916666666666,
+        "regret": 15.191642265516144
+      },
+      "protected-retraining": {
+        "utility": 56.145833333333336,
+        "new_gain": 56.145833333333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 56.145833333333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 33.87013818057466
+      },
+      "full-update": {
+        "utility": -32.20183040750141,
+        "new_gain": 56.09375,
+        "old_loss": 25.403645833333332,
+        "flips": 77.89193457416806,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 66.07196858807607
+      }
+    },
+    "target:SVHN": {
+      "shared": {
+        "utility": 7.01510675787728,
+        "new_gain": 7.122395833333333,
+        "old_loss": 1.3671875,
+        "flips": 3.032800199122585,
+        "violations": 0.06666666666666667,
+        "release": 0.5333333333333333,
+        "safe_gain": 5.5859375,
+        "regret": 9.284530463879243
+      },
+      "vision-damped": {
+        "utility": 8.9609375,
+        "new_gain": 9.166666666666666,
+        "old_loss": 1.953125,
+        "flips": 4.346943512450463,
+        "violations": 0.13333333333333333,
+        "release": 0.7333333333333333,
+        "safe_gain": 6.940104166666667,
+        "regret": 7.338699721756526
+      },
+      "text-damped": {
+        "utility": 11.6796875,
+        "new_gain": 11.6796875,
+        "old_loss": 0.859375,
+        "flips": 3.9973924214602463,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 11.6796875,
+        "regret": 4.619949721756525
+      },
+      "signed": {
+        "utility": 11.302083333333334,
+        "new_gain": 11.302083333333334,
+        "old_loss": 0.5989583333333334,
+        "flips": 3.171537569484408,
+        "violations": 0.0,
+        "release": 0.8666666666666667,
+        "safe_gain": 11.302083333333334,
+        "regret": 4.997553888423192
+      },
+      "counterfactual": {
+        "utility": 11.028645833333334,
+        "new_gain": 11.028645833333334,
+        "old_loss": 0.5729166666666666,
+        "flips": 3.089637487584326,
+        "violations": 0.0,
+        "release": 0.8666666666666667,
+        "safe_gain": 11.028645833333334,
+        "regret": 5.270991388423193
+      },
+      "uniform-family": {
+        "utility": 9.218577252625758,
+        "new_gain": 9.322916666666666,
+        "old_loss": 1.3932291666666667,
+        "flips": 3.792378711011098,
+        "violations": 0.06666666666666667,
+        "release": 0.7555555555555554,
+        "safe_gain": 8.06857638888889,
+        "regret": 7.081059969130764
+      },
+      "all-families": {
+        "utility": 13.325002591210614,
+        "new_gain": 13.4375,
+        "old_loss": 1.5625,
+        "flips": 5.156023662176495,
+        "violations": 0.13333333333333333,
+        "release": 1.0,
+        "safe_gain": 10.5078125,
+        "regret": 2.974634630545912
+      },
+      "protected-retraining": {
+        "utility": 26.09375,
+        "new_gain": 26.09375,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 26.09375
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 16.299637221756523
+      },
+      "full-update": {
+        "utility": -95.47397792664923,
+        "new_gain": 25.572916666666668,
+        "old_loss": 55.455729166666664,
+        "flips": 80.59116542664923,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 111.77361514840575
+      }
+    },
+    "without:SVHN": {
+      "shared": {
+        "utility": 23.778597604868445,
+        "new_gain": 23.899739583333332,
+        "old_loss": 1.2825520833333333,
+        "flips": 3.6298450965574114,
+        "violations": 0.06666666666666667,
+        "release": 0.7333333333333333,
+        "safe_gain": 20.44921875,
+        "regret": 14.850947774751491
+      },
+      "vision-damped": {
+        "utility": 28.896237194901133,
+        "new_gain": 29.134114583333332,
+        "old_loss": 1.7610677083333333,
+        "flips": 5.256741101981899,
+        "violations": 0.15,
+        "release": 0.9166666666666666,
+        "safe_gain": 23.404947916666668,
+        "regret": 9.733308184718805
+      },
+      "text-damped": {
+        "utility": 30.93545658575692,
+        "new_gain": 31.171875,
+        "old_loss": 1.5006510416666667,
+        "flips": 5.164867669161552,
+        "violations": 0.1,
+        "release": 0.9833333333333333,
+        "safe_gain": 26.969401041666668,
+        "regret": 7.694088793863019
+      },
+      "signed": {
+        "utility": 30.78204272168813,
+        "new_gain": 30.95703125,
+        "old_loss": 1.5787760416666667,
+        "flips": 5.281426540817104,
+        "violations": 0.11666666666666667,
+        "release": 0.95,
+        "safe_gain": 26.214192708333332,
+        "regret": 7.84750265793181
+      },
+      "counterfactual": {
+        "utility": 28.954024089037762,
+        "new_gain": 29.117838541666668,
+        "old_loss": 1.4778645833333333,
+        "flips": 4.754208229310278,
+        "violations": 0.08333333333333333,
+        "release": 0.9166666666666666,
+        "safe_gain": 25.227864583333332,
+        "regret": 9.675521290582177
+      },
+      "uniform-family": {
+        "utility": 27.870097128508835,
+        "new_gain": 28.06857638888889,
+        "old_loss": 1.514756944444444,
+        "flips": 4.683817955900287,
+        "violations": 0.10555555555555556,
+        "release": 0.8777777777777779,
+        "safe_gain": 23.60785590277778,
+        "regret": 10.759448251111104
+      },
+      "all-families": {
+        "utility": 33.35341608353979,
+        "new_gain": 33.766276041666664,
+        "old_loss": 2.0345052083333335,
+        "flips": 6.26480913198884,
+        "violations": 0.2,
+        "release": 0.9833333333333333,
+        "safe_gain": 25.169270833333332,
+        "regret": 5.276129296080143
+      },
+      "protected-retraining": {
+        "utility": 46.904296875,
+        "new_gain": 46.904296875,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 46.904296875
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 38.62954537961994
+      },
+      "full-update": {
+        "utility": -45.13401124840811,
+        "new_gain": 46.69921875,
+        "old_loss": 41.959635416666664,
+        "flips": 64.67191253746347,
+        "violations": 0.9833333333333333,
+        "release": 1.0,
+        "safe_gain": 0.4947916666666667,
+        "regret": 83.76355662802803
+      }
+    },
+    "seed:0": {
+      "shared": {
+        "utility": 21.230830545207258,
+        "new_gain": 21.608072916666668,
+        "old_loss": 1.4713541666666667,
+        "flips": 3.9181419764013583,
+        "violations": 0.13333333333333333,
+        "release": 0.6333333333333333,
+        "safe_gain": 16.048177083333332,
+        "regret": 13.683329676192873
+      },
+      "vision-damped": {
+        "utility": 25.91155145955363,
+        "new_gain": 26.302083333333332,
+        "old_loss": 2.4609375,
+        "flips": 6.394947372324834,
+        "violations": 0.23333333333333334,
+        "release": 0.9333333333333333,
+        "safe_gain": 18.763020833333332,
+        "regret": 9.002608761846506
+      },
+      "text-damped": {
+        "utility": 26.582960821303587,
+        "new_gain": 26.686197916666668,
+        "old_loss": 1.4453125,
+        "flips": 5.06604318176448,
+        "violations": 0.06666666666666667,
+        "release": 0.9666666666666667,
+        "safe_gain": 23.294270833333332,
+        "regret": 8.331199400096546
+      },
+      "signed": {
+        "utility": 27.306450324807415,
+        "new_gain": 27.526041666666668,
+        "old_loss": 1.6276041666666667,
+        "flips": 5.4959594217181165,
+        "violations": 0.13333333333333333,
+        "release": 0.9333333333333333,
+        "safe_gain": 22.311197916666668,
+        "regret": 7.607709896592722
+      },
+      "counterfactual": {
+        "utility": 25.80968394575678,
+        "new_gain": 25.989583333333332,
+        "old_loss": 1.4713541666666667,
+        "flips": 4.8951677091950785,
+        "violations": 0.06666666666666667,
+        "release": 0.9333333333333333,
+        "safe_gain": 22.604166666666668,
+        "regret": 9.104476275643352
+      },
+      "uniform-family": {
+        "utility": 24.575114275354828,
+        "new_gain": 24.86545138888889,
+        "old_loss": 1.7925347222222223,
+        "flips": 5.126377510163558,
+        "violations": 0.14444444444444443,
+        "release": 0.8444444444444446,
+        "safe_gain": 19.368489583333332,
+        "regret": 10.339045946045308
+      },
+      "all-families": {
+        "utility": 29.29824431900637,
+        "new_gain": 29.889322916666668,
+        "old_loss": 2.3111979166666665,
+        "flips": 7.014010153403591,
+        "violations": 0.26666666666666666,
+        "release": 0.9666666666666667,
+        "safe_gain": 19.049479166666668,
+        "regret": 5.615915902393766
+      },
+      "protected-retraining": {
+        "utility": 45.559895833333336,
+        "new_gain": 45.559895833333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 45.559895833333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 34.91416022140013
+      },
+      "full-update": {
+        "utility": -54.64803090885879,
+        "new_gain": 45.833333333333336,
+        "old_loss": 43.548177083333336,
+        "flips": 71.64359552539264,
+        "violations": 0.9666666666666667,
+        "release": 1.0,
+        "safe_gain": 0.9895833333333334,
+        "regret": 89.56219113025894
+      }
+    },
+    "seed:1": {
+      "shared": {
+        "utility": 14.368489583333334,
+        "new_gain": 14.368489583333334,
+        "old_loss": 0.5143229166666666,
+        "flips": 2.182876517127802,
+        "violations": 0.0,
+        "release": 0.5333333333333333,
+        "safe_gain": 14.368489583333334,
+        "regret": 19.444552689167562
+      },
+      "vision-damped": {
+        "utility": 20.96721956702691,
+        "new_gain": 21.223958333333332,
+        "old_loss": 0.99609375,
+        "flips": 4.598080877587683,
+        "violations": 0.1,
+        "release": 0.7666666666666667,
+        "safe_gain": 17.799479166666668,
+        "regret": 12.845822705473989
+      },
+      "text-damped": {
+        "utility": 23.83957773297491,
+        "new_gain": 23.9453125,
+        "old_loss": 0.5533854166666666,
+        "flips": 4.669655735035622,
+        "violations": 0.03333333333333333,
+        "release": 0.9666666666666667,
+        "safe_gain": 21.692708333333332,
+        "regret": 9.973464539525988
+      },
+      "signed": {
+        "utility": 22.852444556451612,
+        "new_gain": 22.94921875,
+        "old_loss": 0.5729166666666666,
+        "flips": 4.551176736285807,
+        "violations": 0.03333333333333333,
+        "release": 0.9,
+        "safe_gain": 20.696614583333332,
+        "regret": 10.960597716049286
+      },
+      "counterfactual": {
+        "utility": 21.88645273297491,
+        "new_gain": 21.9921875,
+        "old_loss": 0.6380208333333334,
+        "flips": 4.617852353262255,
+        "violations": 0.03333333333333333,
+        "release": 0.9,
+        "safe_gain": 19.739583333333332,
+        "regret": 11.926589539525986
+      },
+      "uniform-family": {
+        "utility": 19.725095627778384,
+        "new_gain": 19.845920138888893,
+        "old_loss": 0.6879340277777778,
+        "flips": 3.816871043250369,
+        "violations": 0.04444444444444444,
+        "release": 0.7555555555555556,
+        "safe_gain": 17.95355902777778,
+        "regret": 14.087946644722512
+      },
+      "all-families": {
+        "utility": 25.67180066021687,
+        "new_gain": 25.9375,
+        "old_loss": 0.8723958333333334,
+        "flips": 5.620550988097657,
+        "violations": 0.1,
+        "release": 0.9666666666666667,
+        "safe_gain": 22.513020833333332,
+        "regret": 8.141241612284027
+      },
+      "protected-retraining": {
+        "utility": 44.329427083333336,
+        "new_gain": 44.329427083333336,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 44.329427083333336
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 33.813042272500894
+      },
+      "full-update": {
+        "utility": -52.009001281341575,
+        "new_gain": 44.036458333333336,
+        "old_loss": 41.080729166666664,
+        "flips": 69.85095799291842,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 85.82204355384245
+      }
+    },
+    "seed:2": {
+      "shared": {
+        "utility": 19.044965064496314,
+        "new_gain": 19.08203125,
+        "old_loss": 1.3736979166666667,
+        "flips": 3.3786370466374365,
+        "violations": 0.06666666666666667,
+        "release": 0.6333333333333333,
+        "safe_gain": 15.130208333333334,
+        "regret": 14.571810902008126
+      },
+      "vision-damped": {
+        "utility": 23.627841799722955,
+        "new_gain": 23.723958333333332,
+        "old_loss": 1.15234375,
+        "flips": 4.419255641944505,
+        "violations": 0.1,
+        "release": 0.8333333333333334,
+        "safe_gain": 21.184895833333332,
+        "regret": 9.988934166781489
+      },
+      "text-damped": {
+        "utility": 24.879364200568677,
+        "new_gain": 25.143229166666668,
+        "old_loss": 1.69921875,
+        "flips": 5.005699372891957,
+        "violations": 0.1,
+        "release": 0.9333333333333333,
+        "safe_gain": 22.3828125,
+        "regret": 8.737411765935763
+      },
+      "signed": {
+        "utility": 24.504148895450566,
+        "new_gain": 24.537760416666668,
+        "old_loss": 1.3802083333333333,
+        "flips": 4.466587362994518,
+        "violations": 0.06666666666666667,
+        "release": 0.8666666666666667,
+        "safe_gain": 22.51953125,
+        "regret": 9.112627071053874
+      },
+      "counterfactual": {
+        "utility": 23.219723999343834,
+        "new_gain": 23.26171875,
+        "old_loss": 1.3216145833333333,
+        "flips": 4.036440099674817,
+        "violations": 0.06666666666666667,
+        "release": 0.8333333333333334,
+        "safe_gain": 21.119791666666668,
+        "regret": 10.39705196716061
+      },
+      "uniform-family": {
+        "utility": 22.517390354929315,
+        "new_gain": 22.649739583333332,
+        "old_loss": 1.4084201388888888,
+        "flips": 4.2678640204913,
+        "violations": 0.08888888888888888,
+        "release": 0.7999999999999999,
+        "safe_gain": 19.565972222222225,
+        "regret": 11.099385611575125
+      },
+      "all-families": {
+        "utility": 27.738536440990924,
+        "new_gain": 28.046875,
+        "old_loss": 1.9270833333333333,
+        "flips": 6.165226322756063,
+        "violations": 0.2,
+        "release": 0.9666666666666667,
+        "safe_gain": 20.87890625,
+        "regret": 5.878239525513522
+      },
+      "protected-retraining": {
+        "utility": 45.0390625,
+        "new_gain": 45.0390625,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 1.0,
+        "safe_gain": 45.0390625
+      },
+      "no-update": {
+        "utility": 0.0,
+        "new_gain": 0.0,
+        "old_loss": 0.0,
+        "flips": 0.0,
+        "violations": 0.0,
+        "release": 0.0,
+        "safe_gain": 0.0,
+        "regret": 33.61677596650444
+      },
+      "full-update": {
+        "utility": -47.44889447369117,
+        "new_gain": 44.361979166666664,
+        "old_loss": 39.720052083333336,
+        "flips": 67.0908215570245,
+        "violations": 1.0,
+        "release": 1.0,
+        "safe_gain": 0.0,
+        "regret": 81.06567044019563
+      }
+    }
+  },
+  "decision": {
+    "qualified": false,
+    "checks": {
+      "mean_gain_above_one": false,
+      "grouped_lower_above_zero": false,
+      "no_more_violations_than_best_fixed": true,
+      "positive_after_deleting_each_domain": false
+    },
+    "best_fixed": "text-damped",
+    "min_gain_pp": -1.4620140255905512,
+    "grouped_lower_pp": -3.1664299242424243,
+    "resamples": 46650,
+    "delete_vertex_min_gain": {
+      "CIFAR100": -1.9391147883858266,
+      "EMNISTLetters": -1.4185394794400699,
+      "FER2013": -0.5296095800524934,
+      "OrganCMNIST": -1.50390625,
+      "STL10": -1.3994815589457568,
+      "SVHN": -1.98143249671916
+    },
+    "counterfactual_controls": {
+      "shared": {
+        "mean": 5.423858495012872,
+        "fifth": 1.0196143366823767
+      },
+      "vision-damped": {
+        "mean": 0.13641595059067796,
+        "fifth": -1.6058343986088077
+      },
+      "text-damped": {
+        "mean": -1.4620140255905512,
+        "fifth": -3.1190324466653205
+      }
+    },
+    "signed_controls": {
+      "shared": {
+        "mean": 6.672919527890896,
+        "fifth": 2.4295759127974343
+      },
+      "vision-damped": {
+        "mean": 1.3854769834687015,
+        "fifth": -0.3787878787878788
+      },
+      "text-damped": {
+        "mean": -0.21295299271252752,
+        "fifth": -1.5605534853564365
+      }
+    },
+    "signed_family_best": 46,
+    "counterfactual_family_best": 37,
+    "positive_signs": 31,
+    "negative_signs": 56
+  }
+}

@@ -71,3 +71,5 @@ See the [new research experiment](experiments/encoder_specific_signal_methods/RE
 ## CLIP Retention Lab
 
 [Run the end-to-end project, understand the preservation method, and reproduce the benchmark](docs/CLIP_RETENTION_LAB.md).
+
+[Can the encoder diagnostic improve update selection? Benchmark, manuscript, and randomized study](experiments/diagnostic_decisions/README.md).
