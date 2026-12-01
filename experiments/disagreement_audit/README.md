@@ -35,3 +35,15 @@ python -m experiments.disagreement_audit.evaluate --run .run/audit --output .run
 ```
 
 [Preregistration](prereg.md) · [Estimator](audit.py) · [Evaluation](evaluate.py) · [Findings](findings.md)
+
+The evaluation used the following input archive SHA-256 values.
+
+| File | SHA-256 |
+|---|---|
+| `bloodmnist.npz` | `062023e186f537e26b3c21ea3b2614ddfc475e8a14825dfd20663bbb7e37bddc` |
+| `cifar100-test.parquet` | `98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68` |
+| `cifar100-train.parquet` | `694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23` |
+| `gtsrb-test.parquet` | `2f868c4e7ae887b3aee00c3c6348ac155287e5fb0497f1c7d7683694299c7e67` |
+| `gtsrb-train.parquet` | `22f75b0cab6937dab1c82de33f8354ae14d4b42d42b08c94879027b26cb97cb6` |
+| `svhn-test.parquet` | `d192ecc88ace148c87b907b11c7372647d09f3552ecf937021d8336be2efdbde` |
+| `svhn-train.parquet` | `3f65cd79069d9d25048d58171cd729db01dd4aa7e7f597ce7fdd65efffe81013` |
