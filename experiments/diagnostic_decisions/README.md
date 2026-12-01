@@ -9,6 +9,7 @@ Install `retention-requirements.txt`. Use the pinned OpenAI CLIP weights and fou
 ```sh
 python -m experiments.diagnostic_decisions.grid --data .run/data --weights /path/to/open_clip_model.safetensors --output .run/evaluation --device mps
 python -m experiments.diagnostic_decisions.evaluate .run/evaluation .run/evaluation/analysis.json
+python -m experiments.diagnostic_decisions.exploratory .run/evaluation
 MPLBACKEND=Agg python -m experiments.diagnostic_decisions.figure .run/evaluation/analysis.json .run/decision-results.svg
 ```
 
