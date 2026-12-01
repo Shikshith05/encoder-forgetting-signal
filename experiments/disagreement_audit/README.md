@@ -27,10 +27,11 @@ Between these commands, fill in the `label` column in `label_requests.csv` with 
 
 ## Reproduce the locked evaluation
 
-Run the [CLIP benchmark grid](../encoder_release_gate/README.md) with a fresh output directory. It records the two mixed predictions and reference labels on the same old-task held-out images. Then score it with the independent comparison against uniform and all-label annotation.
+Prepare the weights and four benchmark datasets using the [shared setup](../encoder_release_gate/README.md). Run the two-hybrid grid to record the mixed predictions and labels on the untouched old-task test examples. The evaluator compares against uniform and all-label annotation.
 
 ```sh
-python -m experiments.disagreement_audit.evaluate --run .run/combined --output .run/combined/disagreement-analysis.json
+python -m experiments.disagreement_audit.grid --data .run/release-inputs --weights /path/to/open_clip_model.safetensors --output .run/audit --device mps
+python -m experiments.disagreement_audit.evaluate --run .run/audit --output .run/audit/analysis.json
 ```
 
 [Preregistration](prereg.md) · [Estimator](audit.py) · [Evaluation](evaluate.py) · [Findings](findings.md)
