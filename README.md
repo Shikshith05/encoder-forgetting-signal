@@ -67,3 +67,7 @@ See the [new research experiment](experiments/encoder_specific_signal_methods/RE
 [Sequential encoder dominance audit](experiments/sequential_encoder_audit/README.md)
 
 [Audit meaningful encoder dominance within a user-set tolerance](experiments/practical_encoder_audit/README.md)
+
+## CLIP Retention Lab
+
+[Run the end-to-end project, understand the preservation method, and reproduce the benchmark](docs/CLIP_RETENTION_LAB.md).
