@@ -103,7 +103,10 @@ st.title("CLIP Retention Lab")
 if page == "Benchmark demo":
     st.write("Compare how five updates retain an old task while learning a new one.")
     if DEMO.exists():
-        sample = json.loads(DEMO.read_text())
+        cases = json.loads(DEMO.read_text())["cases"]
+        chosen = st.selectbox("Benchmark run", range(len(cases)),
+                              format_func=lambda i: f"{cases[i]['O']} → {cases[i]['N']} / Seed {cases[i]['seed']}")
+        sample = cases[chosen]
         st.subheader(f"{sample['O']} → {sample['N']}")
         st.caption(f"Real benchmark images from each official test partition. Seed {sample['seed']}.")
         report(sample["methods"])
