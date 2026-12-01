@@ -4,9 +4,9 @@ from experiments.encoder_signal_next.grid import adapt, main, write
 from src.finetune import seed_everything
 
 
-def run_seed(model, initial, domains, seed, device, output, reserve_size):
+def run_seed(model, initial, domains, seed, device, output, reserve_size, *, split_offset=0):
     seed_everything(seed)
-    indices = {name: task.indices(seed, reserve_size) for name, task in domains.items()}
+    indices = {name: task.indices(seed + split_offset, reserve_size) for name, task in domains.items()}
     write(output / f"split-{seed}.json", indices)
     for old in domains.values():
         pending = [(new, output / f"pair-{seed}-{old.name}-{new.name}.json")
