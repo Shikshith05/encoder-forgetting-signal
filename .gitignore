@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 .notebook_partb/
 .DS_Store
+/.run/

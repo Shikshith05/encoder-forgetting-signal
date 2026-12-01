@@ -53,3 +53,5 @@ verification reports under `results/finetune/kaggle_quickgelu/` are committed.
 After changing shared source, rebuild the embedded notebook with
 `python scripts/build_finetune_notebook.py`. Validate with
 `python -m pytest -q`; Part B tests run on CPU without downloading datasets/weights.
+
+See the [new research experiment](experiments/encoder_specific_signal_methods/README.md) for the protocol, code, and findings.

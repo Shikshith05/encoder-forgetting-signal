@@ -79,8 +79,12 @@ def train_fp32(model, loader, tokenizer, classes, templates, cfg, device, accum:
         lr=float(settings["lr"]), weight_decay=float(settings.get("weight_decay", 0.1)),
     )
     tokens = tokenize_classes(tokenizer, classes, templates, device)
-    torch.cuda.reset_peak_memory_stats(device)
-    torch.cuda.synchronize(device)
+    backend = torch.device(device).type
+    if backend == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.synchronize(device)
+    elif backend == "mps":
+        torch.mps.synchronize()
     started = time.perf_counter()
     loss_sum, correct, count, updates = 0.0, 0, 0, 0
     for epoch in range(int(settings["epochs"])):
@@ -95,21 +99,24 @@ def train_fp32(model, loader, tokenizer, classes, templates, cfg, device, accum:
                 loss = F.cross_entropy(logits, lab_mb)
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Non-finite loss.")
-                (loss / accum).backward()
+                (loss * (lab_mb.numel() / labels.numel())).backward()
                 loss_sum += loss.detach().item() * lab_mb.numel()
                 correct += (logits.argmax(dim=1) == lab_mb).sum().item()
                 count += lab_mb.numel()
             optimizer.step()
             updates += 1
             print(f"  step {step}/{len(loader)}, loss={loss_sum / count:.4f}", flush=True)
-    torch.cuda.synchronize(device)
+    if backend == "cuda":
+        torch.cuda.synchronize(device)
+    elif backend == "mps":
+        torch.mps.synchronize()
     seconds = time.perf_counter() - started
     if not torch.equal(scale_before, model.logit_scale.detach()):
         raise AssertionError("logit_scale changed.")
     model.eval()
     if hasattr(model.visual, "set_grad_checkpointing"):
         model.visual.set_grad_checkpointing(False)
-    peak = torch.cuda.max_memory_allocated(device) / 1e9
+    peak = torch.cuda.max_memory_allocated(device) / 1e9 if backend == "cuda" else None
     del optimizer
     return {"train_seconds": seconds, "train_loss": loss_sum / count, "updates": updates,
             "train_images": count, "peak_gpu_memory_gb": peak}
