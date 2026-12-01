@@ -1,6 +1,6 @@
 """Score the frozen IIMM comparison without fitting or tuning on the new grid."""
 from argparse import ArgumentParser
-from hashlib import file_digest
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -52,10 +52,10 @@ def main():
     parser.add_argument("--locked", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    with args.locked.open("rb") as handle:
-        if file_digest(handle, "sha256").hexdigest() != SHA256:
-            raise ValueError("This comparison requires the exact frozen development coefficients.")
-    coefficients = json.loads(args.locked.read_text())
+    canonical = args.locked.read_bytes().replace(b"\r\n", b"\n")
+    if sha256(canonical).hexdigest() != SHA256:
+        raise ValueError("This comparison requires the exact frozen development coefficients.")
+    coefficients = json.loads(canonical)
     frame = tables(args.source)
     args.output.mkdir(parents=True, exist_ok=False)
     output = {}
