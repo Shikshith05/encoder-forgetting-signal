@@ -14,6 +14,8 @@ def look_sizes(stratum_size):
 def decision(scores, stratum_size, pool_size):
     """Return the current signed estimate and the next useful batch size."""
     scores = np.asarray(scores)
+    if not 0 <= stratum_size <= pool_size or pool_size < 1 or scores.ndim != 1:
+        raise ValueError("Supply one-dimensional scores and a valid audit pool.")
     looks = look_sizes(stratum_size)
     if len(scores) not in looks or not np.isin(scores, (-1, 0, 1)).all():
         raise ValueError("Supply signed correctness scores at a scheduled label count.")

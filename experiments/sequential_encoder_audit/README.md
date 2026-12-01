@@ -19,7 +19,7 @@ Fill the first request file before scoring. Its name shows the cumulative label 
 
 ## Reproduce
 
-Use the [same OpenAI ViT-B/32 weights](../encoder_release_gate/README.md). Prepare the official KMNIST IDX files under `KMNIST/raw`, the official-mirror STL-10 split files as `stl-train.parquet` and `stl-test.parquet`, FER-2013 as `fer.csv`, and the official 28px `dermamnist.npz`. The benchmark skips previously sampled images for the three reused datasets. [KMNIST archive](https://github.com/rois-codh/kmnist) · [STL-10 and FER-2013 mirror details](../encoder_reserve_next/README.md) · [FER mirror used here](https://huggingface.co/datasets/DerrickUnleashed/FER-2013) · [MedMNIST archive](https://zenodo.org/records/10519652)
+Use the [same OpenAI ViT-B/32 weights](../encoder_release_gate/README.md). Prepare the official KMNIST IDX files under `KMNIST/raw`, the official-mirror STL-10 split files as `stl-train.parquet` and `stl-test.parquet`, FER-2013 as `fer.csv`, and the official 28px `dermamnist.npz`. The benchmark skips previously sampled images for the three reused datasets. [KMNIST archive](https://github.com/rois-codh/kmnist) · [STL-10 mirror details](../encoder_reserve_next/README.md) · [FER mirror used here](https://huggingface.co/datasets/DerrickUnleashed/FER-2013) · [MedMNIST archive](https://zenodo.org/records/10519652)
 
 ```sh
 python -m experiments.sequential_encoder_audit.grid --data .run/sequential-inputs --weights /path/to/open_clip_model.safetensors --output .run/sequential --device mps

@@ -36,7 +36,9 @@ def score_pair(pair):
         row.update({f"{name}_labels": float(np.mean([r["labels"] for r in method])),
                     f"{name}_censuses": sum(r["census"] for r in method),
                     f"{name}_errors": sum(r["verdict"] != truth for r in method),
-                    f"{name}_coverage": sum(r["lower_pp"] - 1e-12 <= exact_pp <= r["upper_pp"] + 1e-12 for r in method)})
+                    f"{name}_coverage": sum(r["lower_pp"] - 1e-12 <= exact_pp <= r["upper_pp"] + 1e-12 for r in method),
+                    f"{name}_mae_pp": float(np.mean([abs(r["signed_pp"] - exact_pp) for r in method])),
+                    f"{name}_interval_width_pp": float(np.mean([r["upper_pp"] - r["lower_pp"] for r in method]))})
     row["example"] = {"audit": audit[0], "uniform": uniform[0]}
     return row
 
@@ -46,11 +48,15 @@ def summary(frame):
     audit = float(frame.audit_labels.mean())
     uniform = float(frame.uniform_labels.mean())
     return {"cases": len(frame), "label_orders": len(frame) * len(LABEL_SEEDS), "exact_labels": exact,
-            "audit_labels": audit, "uniform_labels": uniform, "relative_exact_savings": 1 - audit / exact,
+            "audit_labels": audit, "uniform_labels": uniform,
+            "relative_exact_savings": 1 - audit / exact if exact else None,
             "uniform_gain": uniform - audit,
             "audit_censuses": int(frame.audit_censuses.sum()), "uniform_censuses": int(frame.uniform_censuses.sum()),
             "audit_errors": int(frame.audit_errors.sum()), "uniform_errors": int(frame.uniform_errors.sum()),
             "audit_coverage": int(frame.audit_coverage.sum()), "uniform_coverage": int(frame.uniform_coverage.sum()),
+            "audit_mae_pp": float(frame.audit_mae_pp.mean()), "uniform_mae_pp": float(frame.uniform_mae_pp.mean()),
+            "audit_interval_width_pp": float(frame.audit_interval_width_pp.mean()),
+            "uniform_interval_width_pp": float(frame.uniform_interval_width_pp.mean()),
             "true_signs": frame.truth.value_counts().to_dict()}
 
 
@@ -59,13 +65,13 @@ def analyse(frame):
     metrics = {name: summary(part) for name, part in subsets(frame, DOMAINS)}
     draws = vertex_draws(frame, frame[["census_cost", "audit_labels", "uniform_labels"]].to_numpy(), DOMAINS)
     nonzero = draws[:, 0] != 0
-    lower_ratio = float(np.quantile(1 - draws[nonzero, 1] / draws[nonzero, 0], .05))
+    lower_ratio = float(np.quantile(1 - draws[nonzero, 1] / draws[nonzero, 0], .05)) if nonzero.any() else None
     lower_uniform = float(np.quantile(draws[:, 2] - draws[:, 1], .05))
     pooled = metrics["pooled"]
     smallest_delete_gain = min(metrics[f"without:{domain}"]["uniform_gain"] for domain in DOMAINS)
     checks = {
-        "half_fewer_labels_than_disagreement_census": pooled["relative_exact_savings"] >= 0.5,
-        "grouped_lower_at_least_one_quarter": lower_ratio >= .25,
+        "half_fewer_labels_than_disagreement_census": (pooled["relative_exact_savings"] or 0) >= 0.5,
+        "grouped_lower_at_least_one_quarter": (lower_ratio or 0) >= .25,
         "uniform_savings_pooled_and_each_dataset_delete": min(pooled["uniform_gain"], smallest_delete_gain) > 0,
         "error_rate_at_most_one_percent": pooled["audit_errors"] / pooled["label_orders"] <= .01,
     }
