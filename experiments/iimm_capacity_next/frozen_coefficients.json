@@ -1,0 +1,52 @@
+{
+  "total": {
+    "mean": {
+      "intercept": 34.83072916666667,
+      "slopes": {}
+    },
+    "iimm": {
+      "intercept": -43.72810158360666,
+      "slopes": {
+        "pre_IIMM_B": 145.7912906414271
+      }
+    },
+    "zero_shot": {
+      "intercept": 50.32517012671045,
+      "slopes": {
+        "pre_zs_acc_B_train": -0.3183874423361503
+      }
+    },
+    "iimm_capacity": {
+      "intercept": -31.123703858497024,
+      "slopes": {
+        "pre_IIMM_B": 69.26507777170545,
+        "pre_old_accuracy": 0.5883307182070323
+      }
+    }
+  },
+  "encoder_difference": {
+    "mean": {
+      "intercept": 26.685474537037035,
+      "slopes": {}
+    },
+    "iimm": {
+      "intercept": -50.62449240993061,
+      "slopes": {
+        "pre_IIMM_B": 143.47362038105777
+      }
+    },
+    "zero_shot": {
+      "intercept": 43.60278235389377,
+      "slopes": {
+        "pre_zs_acc_B_train": -0.34762521480524344
+      }
+    },
+    "iimm_capacity": {
+      "intercept": -37.46826104891194,
+      "slopes": {
+        "pre_IIMM_B": 62.954652879892066,
+        "pre_old_accuracy": 0.6212009151405229
+      }
+    }
+  }
+}
