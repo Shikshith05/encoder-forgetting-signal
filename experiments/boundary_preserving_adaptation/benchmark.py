@@ -26,28 +26,30 @@ PREVIOUS_RESERVE = {"CIFAR100": 768, "EMNISTLetters": 256, "FER2013": 768}
 SETTINGS = Settings()
 
 
-def dataset_specs(root, preprocess):
+def dataset_specs(root, preprocess, *, include_organ=True):
     cifar = [ParquetImages(root / f"cifar100-{split}.parquet", "img", "fine_label", preprocess)
              for split in ("train", "test")]
     letters = [EMNISTLetters(root, split, preprocess) for split in ("train", "test")]
     frame = pd.read_csv(root / "fer.csv", skipinitialspace=True)
     fer = [FER(frame[frame.Usage.isin(splits)], preprocess)
            for splits in (("Training",), ("PublicTest", "PrivateTest"))]
-    with (root / "organcmnist.npz").open("rb") as handle:
-        if file_digest(handle, "md5").hexdigest() != "b9ceb9546e10131b32923c5bbeaea2b1":
-            raise ValueError("The OrganCMNIST archive failed the official checksum.")
-    with np.load(root / "organcmnist.npz", allow_pickle=False) as archive:
-        organ = [ArrayImages(archive, split, preprocess) for split in ("train", "test")]
     specs = (
         (cifar, tuple(c.replace("_", " ") for c in CIFAR_CLASSES), (50000, 10000)),
         (letters, LETTERS, (124800, 20800)),
         (fer, EMOTIONS, (28709, 7178)),
-        (organ, tuple(f"coronal CT image of the {name}" for name in ORGAN_LABELS), (13932, 8827)),
     )
-    for domain, (parts, _, counts) in zip(DOMAINS, specs, strict=True):
+    if include_organ:
+        with (root / "organcmnist.npz").open("rb") as handle:
+            if file_digest(handle, "md5").hexdigest() != "b9ceb9546e10131b32923c5bbeaea2b1":
+                raise ValueError("The OrganCMNIST archive failed the official checksum.")
+        with np.load(root / "organcmnist.npz", allow_pickle=False) as archive:
+            organ = [ArrayImages(archive, split, preprocess) for split in ("train", "test")]
+        specs += ((organ, tuple(f"coronal CT image of the {name}" for name in ORGAN_LABELS), (13932, 8827)),)
+    names = DOMAINS[:len(specs)]
+    for domain, (parts, _, counts) in zip(names, specs, strict=True):
         if tuple(map(len, parts)) != counts:
             raise ValueError(f"Unexpected official split size for {domain}.")
-    return dict(zip(DOMAINS, specs, strict=True))
+    return dict(zip(names, specs, strict=True))
 
 
 def eligible(name, n, split):
@@ -64,9 +66,9 @@ def eligible(name, n, split):
     return rows
 
 
-def extract(inputs, weights, output, device):
+def extract(inputs, weights, output, device, *, include_organ=True):
     backbone = Backbone(weights, device)
-    data = dataset_specs(inputs, backbone.preprocess)
+    data = dataset_specs(inputs, backbone.preprocess, include_organ=include_organ)
     for name, (parts, classes, _) in data.items():
         path = output / f"{name}.npz"
         if path.exists():
