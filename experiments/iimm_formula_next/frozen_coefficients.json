@@ -1,0 +1,66 @@
+{
+  "total": {
+    "mean": {
+      "intercept": 52.19991134751772,
+      "slopes": {}
+    },
+    "iimm": {
+      "intercept": 44.58676993838285,
+      "slopes": {
+        "pre_IIMM_B": 15.81352749997748
+      }
+    },
+    "zero_shot": {
+      "intercept": 79.0606093862078,
+      "slopes": {
+        "pre_zs_acc_B_train": -0.4772241301821968
+      }
+    },
+    "weighted_iimm": {
+      "intercept": -92.7706148767657,
+      "slopes": {
+        "pre_S_inter_B": 717.1880203677817,
+        "pre_S_intra_B": -22.028293920914066
+      }
+    },
+    "iimm_cms": {
+      "intercept": -27.732875288551604,
+      "slopes": {
+        "pre_IIMM_B": 33.86815854077219,
+        "pre_CMS": 321.9316979266801
+      }
+    }
+  },
+  "encoder_difference": {
+    "mean": {
+      "intercept": 1.7841312056737575,
+      "slopes": {}
+    },
+    "iimm": {
+      "intercept": -21.141164930487683,
+      "slopes": {
+        "pre_IIMM_B": 47.61895010374082
+      }
+    },
+    "zero_shot": {
+      "intercept": 10.413446031065488,
+      "slopes": {
+        "pre_zs_acc_B_train": -0.1533138586228913
+      }
+    },
+    "weighted_iimm": {
+      "intercept": -69.09198013186415,
+      "slopes": {
+        "pre_S_inter_B": 277.69500976093235,
+        "pre_S_intra_B": 11.446815377879966
+      }
+    },
+    "iimm_cms": {
+      "intercept": -208.46490231500553,
+      "slopes": {
+        "pre_IIMM_B": 93.9373943502974,
+        "pre_CMS": 834.9625355694842
+      }
+    }
+  }
+}
