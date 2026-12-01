@@ -14,12 +14,12 @@ KEYS = ["O", "N", "seed"]
 SHA256 = "d4760e7fcfc44a6d3373567bc88997c4c592e0ba305fdac101a077f944e058a7"
 
 
-def tables(source):
+def tables(source, domains=DOMAINS):
     inputs = pd.concat([pd.read_json(source / f"inputs-{seed}.json")[KEYS + INPUTS] for seed in SEEDS])
     targets = pd.DataFrame([json.loads(path.read_text()) for path in sorted(source.glob("pair-*.json"))])
     targets = targets[KEYS + ["total", "F_V", "F_L"]]
-    expect_grid(inputs)
-    expect_grid(targets)
+    expect_grid(inputs, domains)
+    expect_grid(targets, domains)
     frame = inputs.merge(targets, on=KEYS, validate="one_to_one")
     if not np.isfinite(frame.drop(columns=KEYS)).all().all():
         raise ValueError("Nonfinite registered input or target.")
@@ -30,17 +30,17 @@ def tables(source):
     return frame.assign(delta=frame.F_V - frame.F_L, encoder_difference=frame.F_V - frame.F_L)
 
 
-def gate(frame, predictions, target):
+def gate(frame, predictions, target, domains=DOMAINS, candidate="iimm_cms"):
     errors = (predictions.sub(frame[target], axis=0)).abs()
-    difference = (errors.iimm - errors.iimm_cms).to_numpy()
-    draws = vertex_draws(frame, difference[:, None]).ravel()
-    deletion = {d: float(difference[(frame.O != d) & (frame.N != d)].mean()) for d in DOMAINS}
+    difference = (errors.iimm - errors[candidate]).to_numpy()
+    draws = vertex_draws(frame, difference[:, None], domains).ravel()
+    deletion = {d: float(difference[(frame.O != d) & (frame.N != d)].mean()) for d in domains}
     seeds = {s: float(difference[frame.seed == s].mean()) for s in SEEDS}
     lower = float(np.quantile(draws, .025))
     mean_errors = errors.mean()
     qualifies = bool(difference.mean() >= 1 and lower > 0 and min(deletion.values()) > 0
-                     and min(seeds.values()) > 0 and mean_errors.iimm_cms < mean_errors["mean"]
-                     and mean_errors.iimm_cms < mean_errors.zero_shot
+                     and min(seeds.values()) > 0 and mean_errors[candidate] < mean_errors["mean"]
+                     and mean_errors[candidate] < mean_errors.zero_shot
                      and (target == "total" or both_signs_in_seeds(frame)))
     return {"gain_pp": float(difference.mean()), "lower_pp": lower, "bootstrap_n": len(draws),
             "delete_dataset_gain": deletion, "seed_gain": seeds, "qualified": qualifies}

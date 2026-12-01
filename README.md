@@ -57,3 +57,4 @@ After changing shared source, rebuild the embedded notebook with
 See the [new research experiment](experiments/iimm_formula_comparison/README.md) for the protocol, code, and findings.
 
 [Four-dataset IIMM study](experiments/iimm_formula_next/README.md)
+[IIMM headroom follow-up](experiments/iimm_capacity_next/README.md)
