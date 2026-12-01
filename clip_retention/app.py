@@ -1,6 +1,7 @@
 """Local Streamlit project for training and auditing CLIP updates."""
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -94,7 +95,8 @@ def report(methods):
 
 
 page = st.sidebar.radio("Workspace", ("Benchmark demo", "Train an update", "Add another task", "Predict"))
-weights = st.sidebar.text_input("OpenAI ViT-B/32 weights file", placeholder="/path/to/open_clip_model.safetensors")
+weights = st.sidebar.text_input("OpenAI ViT-B/32 weights file", value=os.environ.get("CLIP_WEIGHTS_PATH", ""),
+                                placeholder="/path/to/open_clip_model.safetensors")
 st.sidebar.caption("Use the pinned OpenCLIP-format weights to train or predict. The benchmark demo opens without them.")
 st.title("CLIP Retention Lab")
 
@@ -148,6 +150,8 @@ elif page == "Add another task":
                 st.error(str(exc))
     if "extended" in st.session_state:
         result, saved = st.session_state.extended
+        if not result["preview"]["free_dimensions"]:
+            st.info("The registered vocabularies occupy the entire embedding space. The model maps stayed fixed.")
         st.metric("New-task accuracy", f"{result['new_after']:.1f}%",
                   f"{result['new_after'] - result['new_before']:+.1f} pp")
         st.dataframe(pd.DataFrame([{"Preserved task": task, "Maximum centered-score coefficient change": value}
