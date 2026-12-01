@@ -1,0 +1,30 @@
+# Label only the images where the two CLIP hybrids disagree
+
+The original capstone asks whether the vision or text encoder contributed more to old-task forgetting. Its signed Shapley comparison simplifies to the accuracy of **old vision + updated text** minus the accuracy of **updated vision + old text**. When the two models predict the same class for an image, they are either both right or both wrong. That image contributes exactly zero to their difference.
+
+Run both mixtures on an unlabeled audit pool and request labels only for disagreements. Labeling all disagreements recovers exactly the signed result you would get by labeling all images in that pool. If you have fewer labels to spend, the tool uniformly samples from the disagreements, scales by their known fraction in the pool, and reports a finite-pool interval. When the interval includes zero it reports inconclusive dominance, except for an exact tie.
+
+The label savings depend on how often the models agree. Both checkpoint versions and two predictions per image are still needed. The shortcut answers which encoder contributed more and by how much. Recovering each individual Shapley component, overall forgetting, and new-task accuracy requires their own measurements.
+
+[Active Comparison of Prediction Models](https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) and [Active Testing](https://proceedings.mlr.press/v139/kossen21a.html) establish annotation-efficient model evaluation. This experiment applies their general idea to the signed Shapley contrast between mixed CLIP encoders, where agreement gives a known zero contribution.
+
+## Try it with your predictions
+
+Provide a CSV with `image_id,pf,fp`. Each of `pf` and `fp` must contain one top-1 class ID or class name in the same label vocabulary. The first position refers to the vision checkpoint. The second refers to the text checkpoint. `p` means before the update and `f` means after.
+
+```sh
+python -m experiments.disagreement_audit.cli request predictions.csv audit-output --budget 64
+python -m experiments.disagreement_audit.cli score audit-output/plan.json audit-output/label_requests.csv
+```
+
+Between these commands, fill in the `label` column in `label_requests.csv` with the correct class IDs or names. The file given to the labeler contains only image IDs and empty labels. A label can be a third class missed by both models. The score is in percentage points. Higher than zero favors vision dominance, and below zero favors text dominance.
+
+## Reproduce the locked evaluation
+
+Run the [CLIP benchmark grid](../encoder_release_gate/README.md) with a fresh output directory. It records the two mixed predictions and reference labels on the same old-task held-out images. Then score it with the independent comparison against uniform and all-label annotation.
+
+```sh
+python -m experiments.disagreement_audit.evaluate --run .run/combined --output .run/combined/disagreement-analysis.json
+```
+
+[Preregistration](prereg.md) · [Estimator](audit.py) · [Evaluation](evaluate.py) · [Findings](findings.md)
