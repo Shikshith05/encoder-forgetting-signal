@@ -67,7 +67,7 @@ def text_rows(model, tokens):
 
 def relative_difference(vision, text):
     denominator = abs(vision) + abs(text)
-    return float((vision - text) / denominator) if denominator else 0.0
+    return float((vision - text) / denominator) if denominator else None
 
 
 def drift(x, y):
