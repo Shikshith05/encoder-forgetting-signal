@@ -44,7 +44,7 @@ def dataset_specs(root, preprocess, *, include_organ=True):
                 raise ValueError("The OrganCMNIST archive failed the official checksum.")
         with np.load(root / "organcmnist.npz", allow_pickle=False) as archive:
             organ = [ArrayImages(archive, split, preprocess) for split in ("train", "test")]
-        specs += ((organ, tuple(f"coronal CT image of the {name}" for name in ORGAN_LABELS), (13932, 8827)),)
+        specs += ((organ, tuple(f"coronal CT image of the {name}" for name in ORGAN_LABELS), (12975, 8216)),)
     names = DOMAINS[:len(specs)]
     for domain, (parts, _, counts) in zip(names, specs, strict=True):
         if tuple(map(len, parts)) != counts:
