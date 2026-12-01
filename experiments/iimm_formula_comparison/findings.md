@@ -60,3 +60,24 @@ Coefficients use raw feature units. IIMM, CMS, S_inter and S_intra are cosine-ba
 | IIMM + CMS | `-27.73287529 +33.86815854 I +321.93169793 CMS` | `-208.46490232 +93.93739435 I +834.96253557 CMS` |
 
 These are the full-development coefficients for feasibility scoring. The fold coefficients and individual predictions are emitted by the evaluator. No replacement formula qualifies for the preregistered superiority decision.
+
+## Independent feasibility block
+
+The evaluator used the same locked coefficients as the development-only run. Inputs were initial CLIP representations of training images. Targets came from two separate real CLIP adaptations on MNIST and Fashion-MNIST and four-hybrid Shapley swaps on the official old-test partitions.
+
+| Model | Total MAE (pp) | Total Spearman | Encoder difference MAE (pp) | Encoder Spearman | Encoder sign accuracy |
+|---|---:|---:|---:|---:|---:|
+| Mean | 27.850 | Undefined | 40.291 | Undefined | 2/2 |
+| Published IIMM | 26.282 | −1.000 | 35.570 | +1.000 | 2/2 |
+| Zero-shot | 26.521 | −1.000 | 39.864 | +1.000 | 2/2 |
+| Weighted IIMM | 16.691 | −1.000 | 32.429 | +1.000 | 2/2 |
+| IIMM + CMS | 16.634 | −1.000 | 10.596 | +1.000 | 2/2 |
+
+| Held-out direction | Actual total | IIMM total | IIMM + CMS total | Actual vision minus text | IIMM difference | IIMM + CMS difference |
+|---|---:|---:|---:|---:|---:|---:|
+| MNIST → Fashion-MNIST | 84.550 | 53.307 | 62.430 | +38.200 | +5.118 | +28.743 |
+| Fashion-MNIST → MNIST | 75.550 | 54.228 | 64.403 | +45.950 | +7.892 | +34.215 |
+
+IIMM + CMS reduced absolute error on this block by 9.649 pp for total forgetting and 24.974 pp for the encoder difference. It still put the two total outcomes in reverse order. All formulas gave the same dominance sign, and AUROC is undefined because both measured targets favor vision. The validation block has one unordered pair. Deleting either dataset leaves zero rows for uncertainty estimation. Its MAE improvements do not qualify for the preregistered decision, and the historical development folds favored the mean baseline. No replacement was selected.
+
+For a broader study, add at least two development-only datasets and their missing ordered edges before fitting a new candidate. With six fully crossed development datasets, each strict two-dataset holdout leaves twelve training directions. Evaluate the locked fits on a separate block of four or more untouched datasets and three seeds, with both dominance signs represented before interpreting AUROC.
