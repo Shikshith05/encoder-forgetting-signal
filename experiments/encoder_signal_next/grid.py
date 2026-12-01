@@ -225,7 +225,7 @@ def run_seed(model, initial, domains, seed, device, out, reserve_size=64):
             v, t = drift(reserve[0], after[0]), drift(reserve[1], after[1])
             signal.update(drift=relative_difference(v, t) if v is not None and t is not None else None,
                           drift_V=v, drift_L=t)
-            if reserve_size == 256:
+            if reserve_size > 64:
                 diagnostic, _ = swap(reserve, after, old_indices["reserve"], pair)
                 signal.update(reserve_delta=diagnostic["F_V"] - diagnostic["F_L"],
                               reserve_V=diagnostic["F_V"], reserve_L=diagnostic["F_L"])
