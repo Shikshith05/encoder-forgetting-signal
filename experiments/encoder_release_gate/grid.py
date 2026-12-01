@@ -111,16 +111,16 @@ def collect(model, task, indices, split, device):
     return pack(model, task, task.train if split == "reserve" else task.test, indices[task.name][split], device)
 
 
-def correctness(visual_features, text_features):
-    image, _, labels = visual_features
-    _, prototypes, text_labels = text_features
+def predict(features, key):
+    image, _, labels = features[key[0]]
+    _, prototypes, text_labels = features[key[1]]
     if not np.array_equal(labels, text_labels):
         raise ValueError("Feature rows refer to different examples.")
-    return (image.astype(np.float64) @ prototypes.astype(np.float64).T).argmax(axis=1) == labels
+    return (image.astype(np.float64) @ prototypes.astype(np.float64).T).argmax(axis=1)
 
 
 def score(features, key):
-    return correctness(features[key[0]], features[key[1]])
+    return predict(features, key) == features[key[0]][2]
 
 
 def describe_shapley(correct):
@@ -172,6 +172,11 @@ def run_release_seed(model, initial, domains, seed, device, out, reserve_size):
             write(path, {"O": old.name, "N": new.name, "seed": seed,
                          "old_shapley_reserve_pp": [shapley["F_V"], shapley["F_L"]],
                          "old_n": len(old_test[0.0][2]), "new_n": len(new_test[0.0][2]),
+                         "disagreement_audit": {
+                             "pf": predict(old_test, (0.0, 1.0)).tolist(),
+                             "fp": predict(old_test, (1.0, 0.0)).tolist(),
+                             "label": old_test[0.0][2].tolist(),
+                         },
                          "calibration": [{"weights": key, **scores[key]} for key in COEFFICIENTS],
                          "policies": {name: {"weights": key,
                                              "old_correct": int(score(old_test, key).sum()),
