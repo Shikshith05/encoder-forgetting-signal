@@ -2,7 +2,9 @@
 
 Give the selector a source checkpoint, its adapted checkpoint, labeled calibration images from both tasks, and an acceptable old-task accuracy drop. It measures which encoder contributed more to forgetting and evaluates how much of each update to keep. The experiment sets the old-task budget at 5 percentage points.
 
-The old vision and text updates can each be kept at 0%, 50%, or 100%. A 50% setting means averaging the parameters of the two corresponding encoders. Every candidate is one ordinary CLIP model. The selector measures how many examples each candidate loses and recovers on the old task. Among candidates whose estimated old-loss upper bound fits the budget, it selects the one with highest measured new-task accuracy, with the existing checkpoint available as a fallback. The evaluation measures both tasks on separate official test samples.
+The earlier web preview already allowed separate checkpoint interpolation. This experiment adds a paired old-loss bound and a locked comparison on independent test samples.
+
+The vision and text updates can each be kept at 0%, 50%, or 100%. A 50% setting means averaging the parameters of the two corresponding encoders. Every candidate is one ordinary CLIP model. The selector measures how many examples each candidate loses and recovers on the old task. Among candidates whose estimated old-loss upper bound fits the budget, it selects the one with highest measured new-task accuracy, with the existing checkpoint available as a fallback. The evaluation measures both tasks on separate official test samples.
 
 The original Shapley audit answers **which encoder contributed more to the old-task accuracy change**. The release selector answers **which combination to keep for both tasks**. These answers can differ because the Shapley audit does not use new-task labels and does not directly measure partial updates.
 

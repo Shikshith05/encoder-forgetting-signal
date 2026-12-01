@@ -8,6 +8,12 @@ The label savings depend on how often the models agree. Both checkpoint versions
 
 [Active Comparison of Prediction Models](https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) and [Active Testing](https://proceedings.mlr.press/v139/kossen21a.html) establish annotation-efficient model evaluation. This experiment applies their general idea to the signed Shapley contrast between mixed CLIP encoders, where agreement gives a known zero contribution.
 
+## Why the same label budget goes further
+
+For each image, the correctness difference is +1 if only the old-vision mixture is correct, −1 if only the new-vision mixture is correct, and zero otherwise. Let `r` be the fraction of images on which the predictions disagree. The signed difference is `100 × r × mean(difference on disagreements)`. Under uniform sampling within disagreements, this is unbiased for the particular audit pool.
+
+At the same annotation budget, concentrating draws on disagreements cannot increase the variance of the estimate compared with uniform draws from the entire pool. If `S²` is the variance among disagreement scores using the population denominator and `μ` their mean, the variance across all images is `r S² + r(1−r)μ²`, which is at least `r² S²`. The finite-population correction is also at least as favorable in the smaller disagreement stratum. A full census of disagreements eliminates sampling error.
+
 ## Try it with your predictions
 
 Provide a CSV with `image_id,pf,fp`. Each of `pf` and `fp` must contain one top-1 class ID or class name in the same label vocabulary. The first position refers to the vision checkpoint. The second refers to the text checkpoint. `p` means before the update and `f` means after.
