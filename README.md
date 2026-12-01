@@ -55,3 +55,5 @@ After changing shared source, rebuild the embedded notebook with
 `python -m pytest -q`; Part B tests run on CPU without downloading datasets/weights.
 
 See the [new research experiment](experiments/encoder_specific_signal_methods/README.md) for the protocol, code, and findings.
+
+[Four-dataset encoder study](experiments/encoder_signal_next/README.md)
