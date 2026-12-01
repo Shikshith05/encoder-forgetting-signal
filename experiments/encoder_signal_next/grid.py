@@ -240,7 +240,7 @@ def run_seed(model, initial, domains, seed, device, out, reserve_size=64):
     model.load_state_dict(initial, strict=True)
 
 
-def main(data_builder=build_data, reserve_size=64):
+def main(data_builder=build_data, reserve_size=64, seed_runner=run_seed):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
@@ -269,7 +269,7 @@ def main(data_builder=build_data, reserve_size=64):
     model.to(args.device).eval()
     domains = data_builder(args.data, preprocess, open_clip.get_tokenizer("ViT-B-32"), args.device)
     for seed in (0, 1, 2):
-        run_seed(model, initial, domains, seed, args.device, args.output, reserve_size)
+        seed_runner(model, initial, domains, seed, args.device, args.output, reserve_size)
 
 
 if __name__ == "__main__":
