@@ -49,8 +49,9 @@ def report(methods):
     summary = st.columns(3)
     summary[0].metric("New-task accuracy", f"{chosen['target_accuracy']:.1f}%",
                       f"{chosen['target_accuracy'] - reference['target_accuracy']:+.1f} pp vs current")
+    old_delta = -protected["old_loss_pp"] or 0.0
     summary[1].metric("Old-task accuracy", f"{protected['accuracies']['ff']:.1f}%",
-                      f"{-protected['old_loss_pp']:+.1f} pp vs current")
+                      f"{old_delta:+.1f} pp vs current")
     summary[2].metric("Old predictions changed",
                       f"{protected['changed_predictions']['ff']} of {protected['samples']}")
     if protected["changed_predictions"]["ff"] == 0:

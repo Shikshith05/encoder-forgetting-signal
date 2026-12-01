@@ -74,7 +74,8 @@ def compare(old_dir, new_dir, backbone, *, settings=Settings(), seed=0):
         updated, preview = initial, {}
         if method != "no-update":
             updated, preview = train(initial, target.vocab, target.fit, method=method, settings=settings,
-                                     seed=seed, old_tasks=(source.vocab,), anchors=(source.fit,))
+                                     seed=seed, old_tasks=(source.vocab,),
+                                     anchors=(source.fit,) if method == "joint-distillation" else ())
         if method == "protected" and boundary_drift(source.vocab, initial, updated, settings.scale) >= 1e-8:
             raise ArithmeticError("The protected update exceeded the logit preservation tolerance.")
         result[method] = {"target_accuracy": accuracy(target.test, target.vocab, updated, settings.scale),

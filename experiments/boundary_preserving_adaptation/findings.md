@@ -1,6 +1,6 @@
 # Findings | Boundary-preserving CLIP adaptation
 
-**The protected update passed every locked criterion.** It achieved 59.48% mean new-task test accuracy, up from 15.86% without an update. Old-task accuracy remained at 61.98%. None of the old predictions changed in the four Shapley combinations across all 36 paired runs. The maximum centered logit change was `7.29e-14`, below the locked `1e-8` tolerance.
+**The protected update passed every locked criterion.** It achieved 59.48% mean new-task test accuracy, up from 15.86% without an update. Old-task accuracy remained at 61.98%. None of the old predictions changed in the four Shapley combinations across all 36 paired runs. The maximum centered logit change was `7.28e-14`, below the locked `1e-8` tolerance.
 
 The unrestricted update reached 59.55% on the new task and lost 36.00 points on the old task. The protected update was 0.07 points behind on average and the dataset-grouped fifth percentile was −1.61 points, above the −4-point noninferiority threshold. The 43.63-point mean gain over no update had a +22.96-point grouped fifth percentile. Both comparisons used 252 joint dataset-vertex draws with directions and seeds kept together.
 
