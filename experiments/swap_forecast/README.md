@@ -14,5 +14,5 @@ Smoke-test the runner first, in its own folder: `--out runs/smoke --lrs 3e-5 --s
 
 `audit_existing.py` recomputes the 12-pair diagnosis from two CSVs on `exp/early-probe-fp32`.
 
-**Status.** The scoring code is tested. `run.py` has only been syntax-checked: it was written without PyTorch or a GPU.
-Decide and commit `prereg.md` before running.
+**Status.** The scoring code is tested. `run.py` was smoke-tested on a 4 GB T1200 (torch 2.6.0+cu124, open_clip 4.2.2):
+three full-size 20-update runs, plus the other nine directions at both rates with 128 images and 3 updates. No Stage 1 run has been made.
