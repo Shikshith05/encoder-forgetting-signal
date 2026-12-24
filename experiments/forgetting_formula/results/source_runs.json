@@ -1,0 +1,32 @@
+{
+  "CIFAR100": {
+    "lr": 1e-05,
+    "batch": 64,
+    "steps": 32,
+    "train_seconds": 2501.2735573000027,
+    "train_minutes": 41.68789262166671,
+    "train_loss": 1.228931224822998,
+    "train_online_accuracy_pct": 66.3,
+    "train_images": 2000,
+    "optimizer_steps_skipped": 4,
+    "peak_gpu_memory_gb": 3.127215104,
+    "text_frozen_verified": null,
+    "logit_scale_frozen_verified": true,
+    "logit_scale_exp": 100.0
+  },
+  "SVHN": {
+    "lr": 1e-05,
+    "batch": 64,
+    "steps": 32,
+    "train_seconds": 465.6151291999995,
+    "train_minutes": 7.760252153333325,
+    "train_loss": 1.9064430084228516,
+    "train_online_accuracy_pct": 33.85,
+    "train_images": 2000,
+    "optimizer_steps_skipped": 4,
+    "peak_gpu_memory_gb": 3.123176448,
+    "text_frozen_verified": null,
+    "logit_scale_frozen_verified": true,
+    "logit_scale_exp": 100.0
+  }
+}

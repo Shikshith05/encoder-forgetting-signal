@@ -1,0 +1,56 @@
+{
+  "new": [
+    "CIFAR100",
+    "SVHN"
+  ],
+  "deviation": "GTSRB failed (AttributeError(\"type object 'GTSRB' has no attribute '_download'\")); replaced by SVHN (digit names). a.py\", line 80, in main\n    gtsrb(info)\n  File \"D:\\CAPSTONE\\encoder-forgetting-signal\\experiments\\forgetting_formula\\s1_data.py\", line 46, in gtsrb\n    expected = set(re.findall(r'md5=\"([0-9a-f]{32})\"', inspect.getsource(tv.GTSRB._download)))\n                                                                         ^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'GTSRB' has no attribute '_download'\n",
+  "md5": {
+    "CIFAR100": {
+      "cifar-100-python.tar.gz": {
+        "expected": "eb9058c3a382ffc7106e4002c42a8d85",
+        "computed": "eb9058c3a382ffc7106e4002c42a8d85"
+      }
+    },
+    "SVHN": {
+      "train_32x32.mat": {
+        "expected": "e26dedcc434d2e4c54c9b2d4a06d8373",
+        "computed": "e26dedcc434d2e4c54c9b2d4a06d8373"
+      },
+      "test_32x32.mat": {
+        "expected": "eb5a983be6a315427106f1b164d9cef3",
+        "computed": "eb5a983be6a315427106f1b164d9cef3"
+      }
+    }
+  },
+  "class_names": {
+    "CIFAR100": {
+      "source": "torchvision CIFAR100.classes, '_' -> ' '",
+      "n": 100
+    },
+    "SVHN": {
+      "source": "digit names",
+      "classes": [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine"
+      ]
+    }
+  },
+  "n_total": {
+    "CIFAR100_train": 50000,
+    "CIFAR100_test": 10000,
+    "GTSRB_train": 26640,
+    "GTSRB_test": 12630,
+    "SVHN_train": 73257,
+    "SVHN_test": 26032
+  },
+  "data_root": "D:\\CAPSTONE\\grid12\\data_ff",
+  "rule": "seed-0 randperm of split, first min(N,2000)"
+}
