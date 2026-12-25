@@ -74,11 +74,25 @@ def get_loader(name: str, preprocess, cfg: dict, split: str):
         ds = tv.CIFAR100(root, train=(split == "train"), download=True, transform=preprocess)
         classes = [c.replace("_", " ") for c in ds.classes]
     elif name == "GTSRB":
-        ds = tv.GTSRB(root, split=split, download=False, transform=preprocess)
+        ds = tv.GTSRB(root, split=split, download=True, transform=preprocess)
         classes = gtsrb_classes()
     elif name == "SVHN":
         ds = tv.SVHN(root, split=split, download=True, transform=preprocess)
         classes = DIGITS
+    elif name == "MNIST":
+        ds = tv.MNIST(root, train=(split == "train"), download=True, transform=preprocess)
+        classes = DIGITS
+    elif name == "FashionMNIST":
+        ds = tv.FashionMNIST(root, train=(split == "train"), download=True, transform=preprocess)
+        classes = list(ds.classes)
+    elif name == "FGVCAircraft":
+        ds = tv.FGVCAircraft(root, split="trainval" if split == "train" else "test", download=True, transform=preprocess)
+        classes = list(ds.classes)
+    elif name == "Imagenette":
+        there = (DATA_FF / "imagenette2-320").exists()   # some torchvision versions refuse to download twice
+        ds = tv.Imagenette(root, split="train" if split == "train" else "val", size="320px",
+                           download=not there, transform=preprocess)
+        classes = [c[0] for c in ds.classes]
     else:
         raise ValueError(name)
     data_cfg = cfg["data"]
