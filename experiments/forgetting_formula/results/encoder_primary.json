@@ -1,0 +1,35 @@
+{
+  "n_pairs": 16,
+  "vision_led": 15,
+  "best_constant_correct": 15,
+  "permutation_p": 0.15833333333333333,
+  "permutations": 120,
+  "checks": {
+    "size": true,
+    "direction": false,
+    "not_chance": false
+  },
+  "verdict": "NOT SHOWN",
+  "E1_without_each_old_dataset": {
+    "CIFAR100": {
+      "MAE": 15.36735501352846,
+      "Spearman": 0.7253247446716823
+    },
+    "DTD": {
+      "MAE": 21.95756676837961,
+      "Spearman": 0.41984662251907895
+    },
+    "EuroSAT": {
+      "MAE": 21.854682309887874,
+      "Spearman": 0.3714027814591852
+    },
+    "Flowers102": {
+      "MAE": 21.597539452745018,
+      "Spearman": 0.119956177862594
+    },
+    "SVHN": {
+      "MAE": 18.2258422518848,
+      "Spearman": 0.3842780104220833
+    }
+  }
+}

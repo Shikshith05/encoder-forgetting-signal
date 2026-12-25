@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-25 06:24:58",
+    "gpu": "Tesla T4",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "open_clip": "3.3.0",
+    "source_models": {
+      "OxfordIIITPet": "trained in this session",
+      "Flowers102": "trained in this session",
+      "EuroSAT": "trained in this session",
+      "DTD": "trained in this session",
+      "CIFAR100": "trained in this session",
+      "SVHN": "trained in this session"
+    }
+  }
+]

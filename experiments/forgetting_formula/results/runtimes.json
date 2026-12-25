@@ -4,5 +4,29 @@
       "seconds": 1773.7,
       "finished": "2026-11-12 23:40:30"
     }
+  ],
+  "s2_pairs": [
+    {
+      "seconds": 1706.3,
+      "finished": "2026-12-25 06:42:54"
+    }
+  ],
+  "s3_features": [
+    {
+      "seconds": 773.5,
+      "finished": "2026-12-25 06:55:53"
+    }
+  ],
+  "s4_params": [
+    {
+      "seconds": 124.5,
+      "finished": "2026-12-25 06:58:02"
+    }
+  ],
+  "s5_analysis": [
+    {
+      "seconds": 0.2,
+      "finished": "2026-12-25 06:58:03"
+    }
   ]
 }
