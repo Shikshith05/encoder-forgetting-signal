@@ -6,7 +6,7 @@ from __future__ import annotations
 import io, math, subprocess, time
 import numpy as np
 import pandas as pd
-from common_ff import FEAT, G12, HERE, OLD, REPO, RES, all_datasets, new_datasets, log, record_runtime
+from common_ff import DEV_CSV, FEAT, HERE, OLD, REPO, RES, all_datasets, new_datasets, log, record_runtime
 from src.signal_gap import compute_gap, compute_iimm_score, compute_zeroshot_accuracy
 
 SCALE = 100.0
@@ -87,7 +87,7 @@ def main():
         rows.append(row)
         log(f"params {a}->{b} done")
     P = pd.DataFrame(rows)
-    dev = pd.read_csv(G12 / "results" / "grid12_results.csv")
+    dev = pd.read_csv(DEV_CSV)
     test = pd.read_csv(RES / "test_pairs_results.csv")
     gt = pd.concat([dev[["O", "N"] + GT_COLS], test[["O", "N"] + GT_COLS + ["steps"]]], ignore_index=True)
     out = P.merge(gt, on=["O", "N"], how="left", validate="one_to_one")

@@ -5,7 +5,7 @@ Source models theta_<new A> (lr 1e-5) saved to D:\\CAPSTONE\\grid12\\ckpt; pairs
 Resumable: existing checkpoints and finished pairs are skipped; results saved after every pair.
 """
 from __future__ import annotations
-import copy, json, time
+import copy, json, sys, time
 import numpy as np
 import pandas as pd
 from common_ff import (CKPT, G12_CACHE, FF_CACHE, FF_PREDS, RES, OLD, all_datasets, new_datasets,
@@ -56,15 +56,29 @@ def test_features(model, preprocess, tokenizer, dataset, cfg):
     return I, T, labels, ids
 
 
+def record_environment(origin):
+    import open_clip, torch
+    p = RES / "environment.json"
+    sessions = json.loads(p.read_text()) if p.exists() else []
+    sessions.append({"started": time.strftime("%Y-%m-%d %H:%M:%S"), "gpu": torch.cuda.get_device_name(0),
+                     "python": sys.version.split()[0], "torch": torch.__version__,
+                     "open_clip": open_clip.__version__, "source_models": origin})
+    p.write_text(json.dumps(sessions, indent=2))
+
+
 def step_sources(base):
     import torch
     meta_path = RES / "source_runs.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    for o in new_datasets():
+    CKPT.mkdir(parents=True, exist_ok=True)
+    origin = {}
+    for o in all_datasets():   # any source model that is not on this machine is retrained with the same settings
         ck = CKPT / f"theta_{o}.pt"
-        if ck.exists() and o in meta:
+        if ck.exists():
             log(f"source {o}: reusing {ck.name}")
+            origin[o] = "reused"
             continue
+        origin[o] = "trained in this session"
         model, _tok, stats, batch, steps = train_with_retry(None, o, LR_SOURCE, base, f"theta_{o}")
         model.cpu()
         tmp = ck.with_suffix(".pt.tmp")
@@ -75,6 +89,7 @@ def step_sources(base):
         meta[o] = {"lr": LR_SOURCE, "batch": batch, "steps": steps, **stats}
         meta_path.write_text(json.dumps(meta, indent=2))
         log(f"source {o}: saved, {stats['train_seconds']:.1f}s, batch={batch}")
+    record_environment(origin)
 
 
 def step_pairs(base):
@@ -101,7 +116,7 @@ def step_pairs(base):
             z = np.load(cache_file, allow_pickle=False)
             I_p, T_p, labels, ids = z["I"], z["T"], z["labels"], list(z["ids"])
         else:
-            assert o not in OLD
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
             model, preprocess, tokenizer = load_clip(ck, device=DEVICE, cfg=base)
             I_p, T_p, labels, ids = test_features(model, preprocess, tokenizer, o, base)
             free_model(model)

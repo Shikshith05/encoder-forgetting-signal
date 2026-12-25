@@ -30,6 +30,7 @@ def main():
     np.random.seed(0)
     cfg = base_cfg()
     ds_all = all_datasets()
+    FEAT.mkdir(parents=True, exist_ok=True)
     models = ["pre"] + [f"theta_{d}" for d in ds_all]
     man_path = RES / "features_manifest_new.csv"
     rows = pd.read_csv(man_path).to_dict("records") if man_path.exists() else []

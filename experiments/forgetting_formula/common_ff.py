@@ -7,8 +7,9 @@ from pathlib import Path
 os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
 sys.dont_write_bytecode = True
 
-REPO = Path(r"D:\CAPSTONE\encoder-forgetting-signal")
-G12 = Path(r"D:\CAPSTONE\grid12")
+REPO = Path(__file__).resolve().parents[2]
+_LAPTOP = Path(r"D:\CAPSTONE\grid12")   # where the first runs were made; any other machine uses ./work
+G12 = Path(os.environ.get("FF_WORK") or (_LAPTOP if _LAPTOP.exists() else Path(__file__).resolve().parent / "work"))
 CKPT = G12 / "ckpt"
 FEAT = G12 / "cache" / "features"
 G12_CACHE = G12 / "cache"
@@ -17,6 +18,7 @@ FF_PREDS = G12 / "ff_preds"          # per-image swap predictions (outside repo)
 DATA_FF = G12 / "data_ff"            # downloaded CIFAR-100 / GTSRB (outside repo)
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
+DEV_CSV = RES / "grid12_results.csv"     # copy of the 12 development pairs
 OLD = ["OxfordIIITPet", "Flowers102", "EuroSAT", "DTD"]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
@@ -66,15 +68,16 @@ def get_loader(name: str, preprocess, cfg: dict, split: str):
     import torchvision.datasets as tv
     from torch.utils.data import DataLoader, Subset
     assert split in ("train", "test")
+    DATA_FF.mkdir(parents=True, exist_ok=True)
     root = str(DATA_FF)
     if name == "CIFAR100":
-        ds = tv.CIFAR100(root, train=(split == "train"), download=False, transform=preprocess)
+        ds = tv.CIFAR100(root, train=(split == "train"), download=True, transform=preprocess)
         classes = [c.replace("_", " ") for c in ds.classes]
     elif name == "GTSRB":
         ds = tv.GTSRB(root, split=split, download=False, transform=preprocess)
         classes = gtsrb_classes()
     elif name == "SVHN":
-        ds = tv.SVHN(root, split=split, download=False, transform=preprocess)
+        ds = tv.SVHN(root, split=split, download=True, transform=preprocess)
         classes = DIGITS
     else:
         raise ValueError(name)

@@ -1,14 +1,14 @@
-"""Finish the forgetting-formula study on the laptop GPU. Safe to stop and start again.
+"""Finish the forgetting-formula study on one NVIDIA GPU (laptop, desktop or Kaggle). Safe to stop and start again.
 
 python run_remaining.py --check   show what is ready, what is left and the estimated time (trains nothing)
-python run_remaining.py           run steps 2-6; finished pairs are skipped, so a restart loses at most one pair
+python run_remaining.py           run everything and write RESULTS.md and RESULTS.csv; finished pairs are skipped, so a restart loses at most one pair
 """
 from __future__ import annotations
 import argparse, ctypes, json, shutil, subprocess, sys, time
 import pandas as pd
-from common_ff import CKPT, DATA_FF, FEAT, G12, G12_CACHE, HERE, OLD, RES, all_datasets, datasets_info, new_datasets
+from common_ff import CKPT, DATA_FF, DEV_CSV, FEAT, G12, HERE, REPO, RES, all_datasets, datasets_info, new_datasets
 
-STEPS = ["s2_pairs", "s3_features", "s4_params", "s5_analysis", "s6_encoder"]
+STEPS = ["s2_pairs", "s3_features", "s4_params", "s5_analysis", "s6_encoder", "s7_summary"]
 EVAL_SECONDS, FEATURE_SECONDS, OTHER_SECONDS = 40, 55, 600   # per pair, per feature file, params + analysis (allowance)
 
 
@@ -22,33 +22,36 @@ def remaining():
     return [p for p in pairs if p not in done], files
 
 
-def estimate(todo, files):
-    """Training time per new dataset, from the runs already made on this GPU."""
-    t = pd.concat([pd.read_csv(G12 / "results" / "grid12_results.csv"), pd.read_csv(RES / "test_pairs_results.csv")])
+def estimate(todo, files, sources):
+    """Training time from the runs already made on an NVIDIA T1200 laptop GPU; most GPUs are faster."""
+    t = pd.concat([pd.read_csv(DEV_CSV), pd.read_csv(RES / "test_pairs_results.csv")])
     per = t.groupby("N")["train_seconds"].mean()
-    train = sum(per[n] for _, n in todo)
+    train = sum(per[n] for _, n in todo) + sum(per[d] for d in sources)
     return per, train, train + EVAL_SECONDS * len(todo) + FEATURE_SECONDS * len(files) + OTHER_SECONDS
 
 
 def check():
     import torch
+    G12.mkdir(parents=True, exist_ok=True)
     todo, files = remaining()
+    sources = [d for d in all_datasets() if not (CKPT / f"theta_{d}.pt").exists()]
     gpu = torch.cuda.is_available()
     free = torch.cuda.mem_get_info()[0] / 1e9 if gpu else 0.0
-    ready = {"GPU": gpu, "GPU memory free (needs about 3.3 GB)": free >= 3.3,
-             "six source checkpoints": all((CKPT / f"theta_{d}.pt").exists() for d in all_datasets()),
-             "old-dataset test features": all((G12_CACHE / f"p_{d}.npz").exists() for d in OLD),
-             "CIFAR-100 and SVHN data": (DATA_FF / "cifar-100-python" / "train").exists()
-             and all((DATA_FF / f"{s}_32x32.mat").exists() for s in ("train", "test")),
+    disk = 20 if sources else 2
+    ready = {"NVIDIA GPU found": gpu, "GPU memory free (needs about 3.3 GB)": free >= 3.3,
              "frozen encoder coefficients": (HERE / "encoder_frozen.json").exists(),
-             "disk space (2 GB)": shutil.disk_usage(G12).free > 2e9}
+             "development results": DEV_CSV.exists(),
+             f"disk space ({disk} GB)": min(shutil.disk_usage(p).free for p in (G12, REPO)) > disk * 1e9}
     for k, v in ready.items():
         print(f"[{'ok' if v else 'MISSING'}] {k}")
-    per, train, total = estimate(todo, files)
-    print(f"GPU memory free: {free:.1f} GB; new datasets: {datasets_info()['new']}")
-    print(f"pairs left: {len(todo)}; feature files left: {len(files)}")
-    print("training minutes per pair, by new dataset:", json.dumps((per / 60).round(1).to_dict()))
-    print(f"estimate: training {train / 3600:.1f} h, everything {total / 3600:.1f} h")
+    have_new = (DATA_FF / "cifar-100-python").exists() and (DATA_FF / "train_32x32.mat").exists()
+    print(f"work folder: {G12}")
+    print(f"source models: {'all six found' if not sources else 'will train ' + ', '.join(sources)}")
+    print(f"CIFAR-100 and SVHN: {'found' if have_new else 'will download'}")
+    _, train, total = estimate(todo, files, sources)
+    print(f"pairs left: {len(todo)}; feature files left: {len(files)}; new datasets: {datasets_info()['new']}")
+    print(f"estimate on an NVIDIA T1200 laptop GPU: training {train / 3600:.1f} h, everything {total / 3600:.1f} h "
+          "(downloads not included)")
     return all(ready.values())
 
 
@@ -76,8 +79,9 @@ def main():
                 if rc == 0:
                     break
             else:
+                subprocess.run([sys.executable, "s7_summary.py"], cwd=HERE)   # keep a summary of what did finish
                 raise SystemExit(f"{s} failed twice; see chain.log. Run the same command again to resume.")
-    print("All steps done. Read analysis.md and results/encoder_primary.json.")
+    print("All steps done. Results: RESULTS.md and RESULTS.csv in this folder.")
 
 
 if __name__ == "__main__":
