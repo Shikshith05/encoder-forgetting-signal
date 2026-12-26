@@ -59,6 +59,37 @@ def record_runtime(step: str, seconds: float) -> None:
     p.write_text(json.dumps(d, indent=2))
 
 
+BLOOD_CELLS = ["basophil", "eosinophil", "erythroblast", "immature granulocyte", "lymphocyte", "monocyte",
+               "neutrophil", "platelet"]
+
+
+class BloodMNIST:
+    """28-pixel BloodMNIST from the official MedMNIST v2 file on Zenodo."""
+    URL = "https://zenodo.org/records/10519652/files/bloodmnist.npz?download=1"
+    SIZES = {"train": 11959, "test": 3421}
+
+    def __init__(self, split, transform):
+        import numpy as np
+        path = DATA_FF / "bloodmnist.npz"
+        if not path.exists():
+            import urllib.request
+            tmp = path.with_suffix(".part")
+            urllib.request.urlretrieve(self.URL, tmp)
+            tmp.replace(path)
+        with np.load(path, allow_pickle=False) as z:
+            self.images, self.labels = z[f"{split}_images"], z[f"{split}_labels"].ravel()
+        if len(self.images) != self.SIZES[split]:
+            raise RuntimeError(f"{path} is damaged: delete it and run again.")
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.images)
+
+    def __getitem__(self, i):
+        from PIL import Image
+        return self.transform(Image.fromarray(self.images[i])), int(self.labels[i])
+
+
 def get_loader(name: str, preprocess, cfg: dict, split: str):
     """Returns (DataLoader, image_ids, classnames) exactly like src.common.get_dataset_loader."""
     if name in OLD:
@@ -93,6 +124,21 @@ def get_loader(name: str, preprocess, cfg: dict, split: str):
         ds = tv.Imagenette(root, split="train" if split == "train" else "val", size="320px",
                            download=not there, transform=preprocess)
         classes = [c[0] for c in ds.classes]
+    elif name == "CIFAR10":
+        ds = tv.CIFAR10(root, train=(split == "train"), download=True, transform=preprocess)
+        classes = list(ds.classes)
+    elif name == "STL10":
+        ds = tv.STL10(root, split=split, download=True, transform=preprocess)
+        classes = list(ds.classes)
+    elif name == "Food101":
+        ds = tv.Food101(root, split=split, download=True, transform=preprocess)
+        classes = [c.replace("_", " ") for c in ds.classes]
+    elif name == "KMNIST":
+        ds = tv.KMNIST(root, train=(split == "train"), download=True, transform=preprocess)
+        classes = [f"{c} hiragana character" for c in ds.classes]
+    elif name == "BloodMNIST":
+        ds = BloodMNIST(split, preprocess)
+        classes = BLOOD_CELLS
     else:
         raise ValueError(name)
     data_cfg = cfg["data"]
