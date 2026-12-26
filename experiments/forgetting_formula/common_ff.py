@@ -59,6 +59,8 @@ def record_runtime(step: str, seconds: float) -> None:
     p.write_text(json.dumps(d, indent=2))
 
 
+EXTRA = {}   # name -> function(split, transform) giving (dataset, class names); filled by later tests
+
 BLOOD_CELLS = ["basophil", "eosinophil", "erythroblast", "immature granulocyte", "lymphocyte", "monocyte",
                "neutrophil", "platelet"]
 
@@ -139,6 +141,8 @@ def get_loader(name: str, preprocess, cfg: dict, split: str):
     elif name == "BloodMNIST":
         ds = BloodMNIST(split, preprocess)
         classes = BLOOD_CELLS
+    elif name in EXTRA:
+        ds, classes = EXTRA[name](split, preprocess)
     else:
         raise ValueError(name)
     data_cfg = cfg["data"]

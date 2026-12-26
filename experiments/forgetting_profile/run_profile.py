@@ -23,6 +23,8 @@ NEW = ["Food101", "STL10", "CIFAR10", "KMNIST", "BloodMNIST"]
 REFS = ["MNIST", "Imagenette"]
 OUT = HERE / "results"
 FULL = 2000
+DISK = 30   # free GB needed for a new run
+NOTE = ""
 NAMES = {"profile": "**Our method (forgetting profile)**", "iimm": "IIMM (base paper)",
          "zero_shot": "Zero-shot accuracy on the new task", "average": "Always guess the average",
          "ref_average": "Average of the reference runs", "no_ref": "Our method without reference runs",
@@ -90,7 +92,7 @@ def write_results():
         print("No finished runs yet.")
         return
     runs, total = pd.read_csv(f), len(run_list())
-    md = ["# Does a forgetting profile beat the base paper?", "", f"**Status:** {len(runs)} of {total} runs finished.", ""]
+    md = ["# Does a forgetting profile beat the base paper?", "", f"**Status:** {len(runs)} of {total} runs finished.", ""] + ([NOTE, ""] if NOTE else [])
     if len(runs) < total:
         md.append("Not complete, so there is no verdict yet.")
         runs.round(3).to_csv(HERE / "RESULTS.csv", index=False)
@@ -151,7 +153,7 @@ def check():
     free = shutil.disk_usage(G12).free / 1e9
     ready = {"NVIDIA GPU found": gpu,
              "GPU memory free (needs about 3.3 GB)": gpu and torch.cuda.mem_get_info()[0] >= 3.3e9,
-             f"disk space at {G12} (needs 30 GB for a new run, has {free:.0f} GB)": free > 30 or left < len(run_list()),
+             f"disk space at {G12} (needs {DISK} GB for a new run, has {free:.0f} GB)": free > DISK or left < len(run_list()),
              "table of known runs": (HERE / "known_runs.csv").exists()}
     for k, v in ready.items():
         print(f"[{'ok' if v else 'MISSING'}] {k}")

@@ -1,0 +1,873 @@
+{
+ "StanfordCars": {
+  "kind": "parquet",
+  "classes": [
+   "AM General Hummer SUV 2000",
+   "Acura RL Sedan 2012",
+   "Acura TL Sedan 2012",
+   "Acura TL Type-S 2008",
+   "Acura TSX Sedan 2012",
+   "Acura Integra Type R 2001",
+   "Acura ZDX Hatchback 2012",
+   "Aston Martin V8 Vantage Convertible 2012",
+   "Aston Martin V8 Vantage Coupe 2012",
+   "Aston Martin Virage Convertible 2012",
+   "Aston Martin Virage Coupe 2012",
+   "Audi RS 4 Convertible 2008",
+   "Audi A5 Coupe 2012",
+   "Audi TTS Coupe 2012",
+   "Audi R8 Coupe 2012",
+   "Audi V8 Sedan 1994",
+   "Audi 100 Sedan 1994",
+   "Audi 100 Wagon 1994",
+   "Audi TT Hatchback 2011",
+   "Audi S6 Sedan 2011",
+   "Audi S5 Convertible 2012",
+   "Audi S5 Coupe 2012",
+   "Audi S4 Sedan 2012",
+   "Audi S4 Sedan 2007",
+   "Audi TT RS Coupe 2012",
+   "BMW ActiveHybrid 5 Sedan 2012",
+   "BMW 1 Series Convertible 2012",
+   "BMW 1 Series Coupe 2012",
+   "BMW 3 Series Sedan 2012",
+   "BMW 3 Series Wagon 2012",
+   "BMW 6 Series Convertible 2007",
+   "BMW X5 SUV 2007",
+   "BMW X6 SUV 2012",
+   "BMW M3 Coupe 2012",
+   "BMW M5 Sedan 2010",
+   "BMW M6 Convertible 2010",
+   "BMW X3 SUV 2012",
+   "BMW Z4 Convertible 2012",
+   "Bentley Continental Supersports Conv. Convertible 2012",
+   "Bentley Arnage Sedan 2009",
+   "Bentley Mulsanne Sedan 2011",
+   "Bentley Continental GT Coupe 2012",
+   "Bentley Continental GT Coupe 2007",
+   "Bentley Continental Flying Spur Sedan 2007",
+   "Bugatti Veyron 16.4 Convertible 2009",
+   "Bugatti Veyron 16.4 Coupe 2009",
+   "Buick Regal GS 2012",
+   "Buick Rainier SUV 2007",
+   "Buick Verano Sedan 2012",
+   "Buick Enclave SUV 2012",
+   "Cadillac CTS-V Sedan 2012",
+   "Cadillac SRX SUV 2012",
+   "Cadillac Escalade EXT Crew Cab 2007",
+   "Chevrolet Silverado 1500 Hybrid Crew Cab 2012",
+   "Chevrolet Corvette Convertible 2012",
+   "Chevrolet Corvette ZR1 2012",
+   "Chevrolet Corvette Ron Fellows Edition Z06 2007",
+   "Chevrolet Traverse SUV 2012",
+   "Chevrolet Camaro Convertible 2012",
+   "Chevrolet HHR SS 2010",
+   "Chevrolet Impala Sedan 2007",
+   "Chevrolet Tahoe Hybrid SUV 2012",
+   "Chevrolet Sonic Sedan 2012",
+   "Chevrolet Express Cargo Van 2007",
+   "Chevrolet Avalanche Crew Cab 2012",
+   "Chevrolet Cobalt SS 2010",
+   "Chevrolet Malibu Hybrid Sedan 2010",
+   "Chevrolet TrailBlazer SS 2009",
+   "Chevrolet Silverado 2500HD Regular Cab 2012",
+   "Chevrolet Silverado 1500 Classic Extended Cab 2007",
+   "Chevrolet Express Van 2007",
+   "Chevrolet Monte Carlo Coupe 2007",
+   "Chevrolet Malibu Sedan 2007",
+   "Chevrolet Silverado 1500 Extended Cab 2012",
+   "Chevrolet Silverado 1500 Regular Cab 2012",
+   "Chrysler Aspen SUV 2009",
+   "Chrysler Sebring Convertible 2010",
+   "Chrysler Town and Country Minivan 2012",
+   "Chrysler 300 SRT-8 2010",
+   "Chrysler Crossfire Convertible 2008",
+   "Chrysler PT Cruiser Convertible 2008",
+   "Daewoo Nubira Wagon 2002",
+   "Dodge Caliber Wagon 2012",
+   "Dodge Caliber Wagon 2007",
+   "Dodge Caravan Minivan 1997",
+   "Dodge Ram Pickup 3500 Crew Cab 2010",
+   "Dodge Ram Pickup 3500 Quad Cab 2009",
+   "Dodge Sprinter Cargo Van 2009",
+   "Dodge Journey SUV 2012",
+   "Dodge Dakota Crew Cab 2010",
+   "Dodge Dakota Club Cab 2007",
+   "Dodge Magnum Wagon 2008",
+   "Dodge Challenger SRT8 2011",
+   "Dodge Durango SUV 2012",
+   "Dodge Durango SUV 2007",
+   "Dodge Charger Sedan 2012",
+   "Dodge Charger SRT-8 2009",
+   "Eagle Talon Hatchback 1998",
+   "FIAT 500 Abarth 2012",
+   "FIAT 500 Convertible 2012",
+   "Ferrari FF Coupe 2012",
+   "Ferrari California Convertible 2012",
+   "Ferrari 458 Italia Convertible 2012",
+   "Ferrari 458 Italia Coupe 2012",
+   "Fisker Karma Sedan 2012",
+   "Ford F-450 Super Duty Crew Cab 2012",
+   "Ford Mustang Convertible 2007",
+   "Ford Freestar Minivan 2007",
+   "Ford Expedition EL SUV 2009",
+   "Ford Edge SUV 2012",
+   "Ford Ranger SuperCab 2011",
+   "Ford GT Coupe 2006",
+   "Ford F-150 Regular Cab 2012",
+   "Ford F-150 Regular Cab 2007",
+   "Ford Focus Sedan 2007",
+   "Ford E-Series Wagon Van 2012",
+   "Ford Fiesta Sedan 2012",
+   "GMC Terrain SUV 2012",
+   "GMC Savana Van 2012",
+   "GMC Yukon Hybrid SUV 2012",
+   "GMC Acadia SUV 2012",
+   "GMC Canyon Extended Cab 2012",
+   "Geo Metro Convertible 1993",
+   "HUMMER H3T Crew Cab 2010",
+   "HUMMER H2 SUT Crew Cab 2009",
+   "Honda Odyssey Minivan 2012",
+   "Honda Odyssey Minivan 2007",
+   "Honda Accord Coupe 2012",
+   "Honda Accord Sedan 2012",
+   "Hyundai Veloster Hatchback 2012",
+   "Hyundai Santa Fe SUV 2012",
+   "Hyundai Tucson SUV 2012",
+   "Hyundai Veracruz SUV 2012",
+   "Hyundai Sonata Hybrid Sedan 2012",
+   "Hyundai Elantra Sedan 2007",
+   "Hyundai Accent Sedan 2012",
+   "Hyundai Genesis Sedan 2012",
+   "Hyundai Sonata Sedan 2012",
+   "Hyundai Elantra Touring Hatchback 2012",
+   "Hyundai Azera Sedan 2012",
+   "Infiniti G Coupe IPL 2012",
+   "Infiniti QX56 SUV 2011",
+   "Isuzu Ascender SUV 2008",
+   "Jaguar XK XKR 2012",
+   "Jeep Patriot SUV 2012",
+   "Jeep Wrangler SUV 2012",
+   "Jeep Liberty SUV 2012",
+   "Jeep Grand Cherokee SUV 2012",
+   "Jeep Compass SUV 2012",
+   "Lamborghini Reventon Coupe 2008",
+   "Lamborghini Aventador Coupe 2012",
+   "Lamborghini Gallardo LP 570-4 Superleggera 2012",
+   "Lamborghini Diablo Coupe 2001",
+   "Land Rover Range Rover SUV 2012",
+   "Land Rover LR2 SUV 2012",
+   "Lincoln Town Car Sedan 2011",
+   "MINI Cooper Roadster Convertible 2012",
+   "Maybach Landaulet Convertible 2012",
+   "Mazda Tribute SUV 2011",
+   "McLaren MP4-12C Coupe 2012",
+   "Mercedes-Benz 300-Class Convertible 1993",
+   "Mercedes-Benz C-Class Sedan 2012",
+   "Mercedes-Benz SL-Class Coupe 2009",
+   "Mercedes-Benz E-Class Sedan 2012",
+   "Mercedes-Benz S-Class Sedan 2012",
+   "Mercedes-Benz Sprinter Van 2012",
+   "Mitsubishi Lancer Sedan 2012",
+   "Nissan Leaf Hatchback 2012",
+   "Nissan NV Passenger Van 2012",
+   "Nissan Juke Hatchback 2012",
+   "Nissan 240SX Coupe 1998",
+   "Plymouth Neon Coupe 1999",
+   "Porsche Panamera Sedan 2012",
+   "Ram C/V Cargo Van Minivan 2012",
+   "Rolls-Royce Phantom Drophead Coupe Convertible 2012",
+   "Rolls-Royce Ghost Sedan 2012",
+   "Rolls-Royce Phantom Sedan 2012",
+   "Scion xD Hatchback 2012",
+   "Spyker C8 Convertible 2009",
+   "Spyker C8 Coupe 2009",
+   "Suzuki Aerio Sedan 2007",
+   "Suzuki Kizashi Sedan 2012",
+   "Suzuki SX4 Hatchback 2012",
+   "Suzuki SX4 Sedan 2012",
+   "Tesla Model S Sedan 2012",
+   "Toyota Sequoia SUV 2012",
+   "Toyota Camry Sedan 2012",
+   "Toyota Corolla Sedan 2012",
+   "Toyota 4Runner SUV 2012",
+   "Volkswagen Golf Hatchback 2012",
+   "Volkswagen Golf Hatchback 1991",
+   "Volkswagen Beetle Hatchback 2012",
+   "Volvo C30 Hatchback 2012",
+   "Volvo 240 Sedan 1993",
+   "Volvo XC90 SUV 2007",
+   "smart fortwo Convertible 2012"
+  ],
+  "splits": {
+   "train": {
+    "rows": 8144,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/stanford_cars/resolve/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/data/train-00000-of-00002.parquet",
+      "bytes": 503707028,
+      "sha256": "b35f21fdeda40973f3b3e1d17bd7a0d2baf8ef249777fc0a0ea7c33c63fa718e"
+     },
+     {
+      "url": "https://huggingface.co/datasets/tanganke/stanford_cars/resolve/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/data/train-00001-of-00002.parquet",
+      "bytes": 484975142,
+      "sha256": "b8fc512aac709672c09f17a1b5ee7ae47585894ca52be753cd4e3af726fdef77"
+     }
+    ]
+   },
+   "test": {
+    "rows": 8041,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/stanford_cars/resolve/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/data/test-00000-of-00002.parquet",
+      "bytes": 513268211,
+      "sha256": "ddb15e6a44573203cc1be170be2f05d1e34b22532d37579a6d53cfd05c21485a"
+     },
+     {
+      "url": "https://huggingface.co/datasets/tanganke/stanford_cars/resolve/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/data/test-00001-of-00002.parquet",
+      "bytes": 473601440,
+      "sha256": "22c54046e4beaeb01d4a6daa72a39c5af50feda6850dbf2b0f784cabf865ccaa"
+     }
+    ]
+   }
+  }
+ },
+ "CUB200": {
+  "kind": "parquet",
+  "classes": [
+   "Black footed Albatross",
+   "Laysan Albatross",
+   "Sooty Albatross",
+   "Groove billed Ani",
+   "Crested Auklet",
+   "Least Auklet",
+   "Parakeet Auklet",
+   "Rhinoceros Auklet",
+   "Brewer Blackbird",
+   "Red winged Blackbird",
+   "Rusty Blackbird",
+   "Yellow headed Blackbird",
+   "Bobolink",
+   "Indigo Bunting",
+   "Lazuli Bunting",
+   "Painted Bunting",
+   "Cardinal",
+   "Spotted Catbird",
+   "Gray Catbird",
+   "Yellow breasted Chat",
+   "Eastern Towhee",
+   "Chuck will Widow",
+   "Brandt Cormorant",
+   "Red faced Cormorant",
+   "Pelagic Cormorant",
+   "Bronzed Cowbird",
+   "Shiny Cowbird",
+   "Brown Creeper",
+   "American Crow",
+   "Fish Crow",
+   "Black billed Cuckoo",
+   "Mangrove Cuckoo",
+   "Yellow billed Cuckoo",
+   "Gray crowned Rosy Finch",
+   "Purple Finch",
+   "Northern Flicker",
+   "Acadian Flycatcher",
+   "Great Crested Flycatcher",
+   "Least Flycatcher",
+   "Olive sided Flycatcher",
+   "Scissor tailed Flycatcher",
+   "Vermilion Flycatcher",
+   "Yellow bellied Flycatcher",
+   "Frigatebird",
+   "Northern Fulmar",
+   "Gadwall",
+   "American Goldfinch",
+   "European Goldfinch",
+   "Boat tailed Grackle",
+   "Eared Grebe",
+   "Horned Grebe",
+   "Pied billed Grebe",
+   "Western Grebe",
+   "Blue Grosbeak",
+   "Evening Grosbeak",
+   "Pine Grosbeak",
+   "Rose breasted Grosbeak",
+   "Pigeon Guillemot",
+   "California Gull",
+   "Glaucous winged Gull",
+   "Heermann Gull",
+   "Herring Gull",
+   "Ivory Gull",
+   "Ring billed Gull",
+   "Slaty backed Gull",
+   "Western Gull",
+   "Anna Hummingbird",
+   "Ruby throated Hummingbird",
+   "Rufous Hummingbird",
+   "Green Violetear",
+   "Long tailed Jaeger",
+   "Pomarine Jaeger",
+   "Blue Jay",
+   "Florida Jay",
+   "Green Jay",
+   "Dark eyed Junco",
+   "Tropical Kingbird",
+   "Gray Kingbird",
+   "Belted Kingfisher",
+   "Green Kingfisher",
+   "Pied Kingfisher",
+   "Ringed Kingfisher",
+   "White breasted Kingfisher",
+   "Red legged Kittiwake",
+   "Horned Lark",
+   "Pacific Loon",
+   "Mallard",
+   "Western Meadowlark",
+   "Hooded Merganser",
+   "Red breasted Merganser",
+   "Mockingbird",
+   "Nighthawk",
+   "Clark Nutcracker",
+   "White breasted Nuthatch",
+   "Baltimore Oriole",
+   "Hooded Oriole",
+   "Orchard Oriole",
+   "Scott Oriole",
+   "Ovenbird",
+   "Brown Pelican",
+   "White Pelican",
+   "Western Wood Pewee",
+   "Sayornis",
+   "American Pipit",
+   "Whip poor Will",
+   "Horned Puffin",
+   "Common Raven",
+   "White necked Raven",
+   "American Redstart",
+   "Geococcyx",
+   "Loggerhead Shrike",
+   "Great Grey Shrike",
+   "Baird Sparrow",
+   "Black throated Sparrow",
+   "Brewer Sparrow",
+   "Chipping Sparrow",
+   "Clay colored Sparrow",
+   "House Sparrow",
+   "Field Sparrow",
+   "Fox Sparrow",
+   "Grasshopper Sparrow",
+   "Harris Sparrow",
+   "Henslow Sparrow",
+   "Le Conte Sparrow",
+   "Lincoln Sparrow",
+   "Nelson Sharp tailed Sparrow",
+   "Savannah Sparrow",
+   "Seaside Sparrow",
+   "Song Sparrow",
+   "Tree Sparrow",
+   "Vesper Sparrow",
+   "White crowned Sparrow",
+   "White throated Sparrow",
+   "Cape Glossy Starling",
+   "Bank Swallow",
+   "Barn Swallow",
+   "Cliff Swallow",
+   "Tree Swallow",
+   "Scarlet Tanager",
+   "Summer Tanager",
+   "Artic Tern",
+   "Black Tern",
+   "Caspian Tern",
+   "Common Tern",
+   "Elegant Tern",
+   "Forsters Tern",
+   "Least Tern",
+   "Green tailed Towhee",
+   "Brown Thrasher",
+   "Sage Thrasher",
+   "Black capped Vireo",
+   "Blue headed Vireo",
+   "Philadelphia Vireo",
+   "Red eyed Vireo",
+   "Warbling Vireo",
+   "White eyed Vireo",
+   "Yellow throated Vireo",
+   "Bay breasted Warbler",
+   "Black and white Warbler",
+   "Black throated Blue Warbler",
+   "Blue winged Warbler",
+   "Canada Warbler",
+   "Cape May Warbler",
+   "Cerulean Warbler",
+   "Chestnut sided Warbler",
+   "Golden winged Warbler",
+   "Hooded Warbler",
+   "Kentucky Warbler",
+   "Magnolia Warbler",
+   "Mourning Warbler",
+   "Myrtle Warbler",
+   "Nashville Warbler",
+   "Orange crowned Warbler",
+   "Palm Warbler",
+   "Pine Warbler",
+   "Prairie Warbler",
+   "Prothonotary Warbler",
+   "Swainson Warbler",
+   "Tennessee Warbler",
+   "Wilson Warbler",
+   "Worm eating Warbler",
+   "Yellow Warbler",
+   "Northern Waterthrush",
+   "Louisiana Waterthrush",
+   "Bohemian Waxwing",
+   "Cedar Waxwing",
+   "American Three toed Woodpecker",
+   "Pileated Woodpecker",
+   "Red bellied Woodpecker",
+   "Red cockaded Woodpecker",
+   "Red headed Woodpecker",
+   "Downy Woodpecker",
+   "Bewick Wren",
+   "Cactus Wren",
+   "Carolina Wren",
+   "House Wren",
+   "Marsh Wren",
+   "Rock Wren",
+   "Winter Wren",
+   "Common Yellowthroat"
+  ],
+  "splits": {
+   "train": {
+    "rows": 5994,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/bentrevett/caltech-ucsd-birds-200-2011/resolve/1ef09e021b0b65b40337f6f285909656f407f6e0/data/train-00000-of-00002.parquet",
+      "bytes": 285798542,
+      "sha256": "fb4590d7fbd018c1cd0df7674dd4055ca91312df72790a2fddcab74e15fcefa4"
+     },
+     {
+      "url": "https://huggingface.co/datasets/bentrevett/caltech-ucsd-birds-200-2011/resolve/1ef09e021b0b65b40337f6f285909656f407f6e0/data/train-00001-of-00002.parquet",
+      "bytes": 296262445,
+      "sha256": "7d56af56f59182c2544cbba974c92a9c69e7e72f984b035d2d9ea7af23cd763c"
+     }
+    ]
+   },
+   "test": {
+    "rows": 5794,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/bentrevett/caltech-ucsd-birds-200-2011/resolve/1ef09e021b0b65b40337f6f285909656f407f6e0/data/test-00000-of-00002.parquet",
+      "bytes": 277869443,
+      "sha256": "fb0c8ac3d2357353689f07444f0d29e27a36f76faaaad1a13451494816a5c608"
+     },
+     {
+      "url": "https://huggingface.co/datasets/bentrevett/caltech-ucsd-birds-200-2011/resolve/1ef09e021b0b65b40337f6f285909656f407f6e0/data/test-00001-of-00002.parquet",
+      "bytes": 285129391,
+      "sha256": "180fe23f22750c6f9e96f4ce986be8b1268cbb3c6dba6222ac902704ae24a286"
+     }
+    ]
+   }
+  }
+ },
+ "RESISC45": {
+  "kind": "parquet",
+  "classes": [
+   "airplane",
+   "airport",
+   "baseball diamond",
+   "basketball court",
+   "beach",
+   "bridge",
+   "chaparral",
+   "church",
+   "circular farmland",
+   "cloud",
+   "commercial area",
+   "dense residential",
+   "desert",
+   "forest",
+   "freeway",
+   "golf course",
+   "ground track field",
+   "harbor",
+   "industrial area",
+   "intersection",
+   "island",
+   "lake",
+   "meadow",
+   "medium residential",
+   "mobile home park",
+   "mountain",
+   "overpass",
+   "palace",
+   "parking lot",
+   "railway",
+   "railway station",
+   "rectangular farmland",
+   "river",
+   "roundabout",
+   "runway",
+   "sea ice",
+   "ship",
+   "snowberg",
+   "sparse residential",
+   "stadium",
+   "storage tank",
+   "tennis court",
+   "terrace",
+   "thermal power station",
+   "wetland"
+  ],
+  "splits": {
+   "train": {
+    "rows": 18900,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/resisc45/resolve/5c484982a196dcb501b8e79c6cf4680dc6f2ccdf/data/train-00000-of-00001.parquet",
+      "bytes": 254758664,
+      "sha256": "7b7238d16d25fbf1d14370ccf8d35e1450a50c98aec7833c544d31f44cb37590"
+     }
+    ]
+   },
+   "test": {
+    "rows": 6300,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/resisc45/resolve/5c484982a196dcb501b8e79c6cf4680dc6f2ccdf/data/test-00000-of-00001.parquet",
+      "bytes": 85069793,
+      "sha256": "bdd84285a7eb4c45b1cea8f125991c2cdd96c2d24c5f2f873585dcdf4b8fc248"
+     }
+    ]
+   }
+  }
+ },
+ "Caltech101": {
+  "kind": "parquet",
+  "classes": [
+   "accordion",
+   "airplanes",
+   "anchor",
+   "ant",
+   "background google",
+   "barrel",
+   "bass",
+   "beaver",
+   "binocular",
+   "bonsai",
+   "brain",
+   "brontosaurus",
+   "buddha",
+   "butterfly",
+   "camera",
+   "cannon",
+   "car side",
+   "ceiling fan",
+   "cellphone",
+   "chair",
+   "chandelier",
+   "cougar body",
+   "cougar face",
+   "crab",
+   "crayfish",
+   "crocodile",
+   "crocodile head",
+   "cup",
+   "dalmatian",
+   "dollar bill",
+   "dolphin",
+   "dragonfly",
+   "electric guitar",
+   "elephant",
+   "emu",
+   "euphonium",
+   "ewer",
+   "faces",
+   "faces easy",
+   "ferry",
+   "flamingo",
+   "flamingo head",
+   "garfield",
+   "gerenuk",
+   "gramophone",
+   "grand piano",
+   "hawksbill",
+   "headphone",
+   "hedgehog",
+   "helicopter",
+   "ibis",
+   "inline skate",
+   "joshua tree",
+   "kangaroo",
+   "ketch",
+   "lamp",
+   "laptop",
+   "leopards",
+   "llama",
+   "lobster",
+   "lotus",
+   "mandolin",
+   "mayfly",
+   "menorah",
+   "metronome",
+   "minaret",
+   "motorbikes",
+   "nautilus",
+   "octopus",
+   "okapi",
+   "pagoda",
+   "panda",
+   "pigeon",
+   "pizza",
+   "platypus",
+   "pyramid",
+   "revolver",
+   "rhino",
+   "rooster",
+   "saxophone",
+   "schooner",
+   "scissors",
+   "scorpion",
+   "sea horse",
+   "snoopy",
+   "soccer ball",
+   "stapler",
+   "starfish",
+   "stegosaurus",
+   "stop sign",
+   "strawberry",
+   "sunflower",
+   "tick",
+   "trilobite",
+   "umbrella",
+   "watch",
+   "water lilly",
+   "wheelchair",
+   "wild cat",
+   "windsor chair",
+   "wrench",
+   "yin yang"
+  ],
+  "splits": {
+   "train": {
+    "rows": 3060,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/dpdl-benchmark/caltech101/resolve/0546d19e9991f4f14d3015a75aacebc596f8db23/data/train-00000-of-00001.parquet",
+      "bytes": 309280110,
+      "sha256": "4dd1655ac6eff92eef386028abb23ab1800aa403624ba8a2c92fcde1325cdead"
+     }
+    ]
+   },
+   "test": {
+    "rows": 6084,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/dpdl-benchmark/caltech101/resolve/0546d19e9991f4f14d3015a75aacebc596f8db23/data/test-00000-of-00002.parquet",
+      "bytes": 325021392,
+      "sha256": "beb70b15f3bede21d7ef5cc4a702acd8b6df02c4cef67c0fc6db8b9221baf3f2"
+     },
+     {
+      "url": "https://huggingface.co/datasets/dpdl-benchmark/caltech101/resolve/0546d19e9991f4f14d3015a75aacebc596f8db23/data/test-00001-of-00002.parquet",
+      "bytes": 344659428,
+      "sha256": "a8e20e15e29e8fec01387aa83c2e830cb622bdef7ca213ef7f71df4498fd29b4"
+     }
+    ]
+   }
+  }
+ },
+ "EMNISTLetters": {
+  "kind": "parquet",
+  "classes": [
+   "letter A",
+   "letter B",
+   "letter C",
+   "letter D",
+   "letter E",
+   "letter F",
+   "letter G",
+   "letter H",
+   "letter I",
+   "letter J",
+   "letter K",
+   "letter L",
+   "letter M",
+   "letter N",
+   "letter O",
+   "letter P",
+   "letter Q",
+   "letter R",
+   "letter S",
+   "letter T",
+   "letter U",
+   "letter V",
+   "letter W",
+   "letter X",
+   "letter Y",
+   "letter Z"
+  ],
+  "splits": {
+   "train": {
+    "rows": 124800,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/emnist_letters/resolve/4236c26fe034bc5b23851adc00067fa87b8ac16b/emnist-letters/train-00000-of-00001.parquet",
+      "bytes": 50564548,
+      "sha256": "756ccd59b40c47fd5a7fc622ed1c34d32576d64edc37aaf9accc89de2bf0bb35"
+     }
+    ]
+   },
+   "test": {
+    "rows": 20800,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/tanganke/emnist_letters/resolve/4236c26fe034bc5b23851adc00067fa87b8ac16b/emnist-letters/test-00000-of-00001.parquet",
+      "bytes": 8407069,
+      "sha256": "76421442e28d4ba81c10016df2713d18105df34169f405e0eb43470e88b5d98e"
+     }
+    ]
+   }
+  }
+ },
+ "FER2013": {
+  "kind": "parquet",
+  "classes": [
+   "angry face",
+   "disgust face",
+   "fear face",
+   "happy face",
+   "sad face",
+   "surprise face",
+   "neutral face"
+  ],
+  "splits": {
+   "train": {
+    "rows": 28709,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/AutumnQiu/fer2013/resolve/9c0267afc93fa4d4bfc05d7ff1108a04f72e8392/data/train-00000-of-00001.parquet",
+      "bytes": 108739643,
+      "sha256": "f02d2f0013d424f087325ca802914b955f12d8a4bbb0d0b929defb2fecdf6f9b"
+     }
+    ]
+   },
+   "test": {
+    "rows": 3589,
+    "files": [
+     {
+      "url": "https://huggingface.co/datasets/AutumnQiu/fer2013/resolve/9c0267afc93fa4d4bfc05d7ff1108a04f72e8392/data/test-00000-of-00001.parquet",
+      "bytes": 13636339,
+      "sha256": "bed4a9621b660159a30305dace4042b7d602817939e2277d462c63de94f46c14"
+     }
+    ]
+   }
+  }
+ },
+ "PathMNIST": {
+  "kind": "medmnist",
+  "classes": [
+   "adipose",
+   "background",
+   "debris",
+   "lymphocytes",
+   "mucus",
+   "smooth muscle",
+   "normal colon mucosa",
+   "cancer-associated stroma",
+   "colorectal adenocarcinoma epithelium"
+  ],
+  "splits": {
+   "train": {
+    "rows": 89996,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/pathmnist.npz?download=1",
+      "bytes": 205615438,
+      "md5": "a8b06965200029087d5bd730944a56c1"
+     }
+    ]
+   },
+   "test": {
+    "rows": 7180,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/pathmnist.npz?download=1",
+      "bytes": 205615438,
+      "md5": "a8b06965200029087d5bd730944a56c1"
+     }
+    ]
+   }
+  }
+ },
+ "DermaMNIST": {
+  "kind": "medmnist",
+  "classes": [
+   "actinic keratoses and intraepithelial carcinoma",
+   "basal cell carcinoma",
+   "benign keratosis-like lesions",
+   "dermatofibroma",
+   "melanoma",
+   "melanocytic nevi",
+   "vascular lesions"
+  ],
+  "splits": {
+   "train": {
+    "rows": 7007,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/dermamnist.npz?download=1",
+      "bytes": 19725078,
+      "md5": "0744692d530f8e62ec473284d019b0c7"
+     }
+    ]
+   },
+   "test": {
+    "rows": 2005,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/dermamnist.npz?download=1",
+      "bytes": 19725078,
+      "md5": "0744692d530f8e62ec473284d019b0c7"
+     }
+    ]
+   }
+  }
+ },
+ "OrganAMNIST": {
+  "kind": "medmnist",
+  "classes": [
+   "bladder",
+   "left femur",
+   "right femur",
+   "heart",
+   "left kidney",
+   "right kidney",
+   "liver",
+   "left lung",
+   "right lung",
+   "pancreas",
+   "spleen"
+  ],
+  "splits": {
+   "train": {
+    "rows": 34561,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/organamnist.npz?download=1",
+      "bytes": 38247708,
+      "md5": "68e3f8846a6bd62f0c9bf841c0d9eacc"
+     }
+    ]
+   },
+   "test": {
+    "rows": 17778,
+    "files": [
+     {
+      "url": "https://zenodo.org/records/10519652/files/organamnist.npz?download=1",
+      "bytes": 38247708,
+      "md5": "68e3f8846a6bd62f0c9bf841c0d9eacc"
+     }
+    ]
+   }
+  }
+ }
+}

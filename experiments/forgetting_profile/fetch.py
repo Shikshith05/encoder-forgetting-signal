@@ -34,10 +34,11 @@ def fetch_piece(url, path, start, end, tries=20):
             time.sleep(WAIT)
 
 
-def fetch(url, target: Path, workers=4):
+def fetch(url, target: Path, workers=4, piece=None):
     """Download a large file in pieces, four at a time."""
     if target.exists():
         return
+    piece = piece or PIECE
     for attempt in range(10):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
@@ -49,7 +50,7 @@ def fetch(url, target: Path, workers=4):
             time.sleep(WAIT)
     folder = target.with_name(target.name + ".pieces")
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = [(folder / f"{i:05d}", s, min(s + PIECE, size) - 1) for i, s in enumerate(range(0, size, PIECE))]
+    jobs = [(folder / f"{i:05d}", s, min(s + piece, size) - 1) for i, s in enumerate(range(0, size, piece))]
     log(f"downloading {target.name}: {size / 1e9:.2f} GB in {len(jobs)} pieces")
     with ThreadPoolExecutor(workers) as pool:
         for i, _ in enumerate(pool.map(lambda j: fetch_piece(url, *j), jobs), 1):
