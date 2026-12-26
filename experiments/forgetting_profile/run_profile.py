@@ -170,7 +170,10 @@ def main():
     ok = check()
     if a.check or not ok:
         raise SystemExit(0 if ok else "Fix the MISSING items first.")
+    from fetch import get_ready
     try:
+        for name in NEW + KNOWN:   # every download first, so a bad connection cannot stop the training
+            get_ready(name)
         engine.run()
     finally:
         write_results()
