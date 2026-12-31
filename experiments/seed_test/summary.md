@@ -2,6 +2,29 @@
 
 [Private Kaggle run, version 2](https://www.kaggle.com/code/shreyaskm06/kaggle?scriptVersionId=390446326) completed in 8 h 34 min 39 s on two T4 GPUs. The three successful pilots from version 1 count once. The [combined CSV](all_runs.csv) contains 576 new confirmation runs, the 288 original seed 0 rows, and 12 calibration runs. All 876 rows passed the coverage and consistency checks.
 
+## Shuffled training order
+
+[The follow-up on Kaggle](https://www.kaggle.com/code/shreyaskm06/vit-b32-shuffled-training-seeds?scriptVersionId=390810572) finished in 7 h 51 min 29 s on two T4 GPUs. [The new CSV](shuffled_runs.csv) contains all 288 pairs per seed, including each pilot once. **The profile beat IIMM at both shuffled seeds, even though forgetting varied substantially by pair.**
+
+The MNIST → StanfordCars pilot lost 19.90 points at seed 0, 21.55 at seed 1 and 32.40 at seed 2. Both training stages passed the order checks before the remaining pairs started. Across 25 datasets the same images were used in three distinct orders. Test IDs and order matched the prior fixed-order export. In the CSV, O and N denote the first and second training stages. The original, order and members columns hash the seed 0 sequence, shuffled sequence and sorted image IDs respectively.
+
+| Seed | Profile MAE | IIMM MAE | Gain in points (95% interval) | Encoder accuracy vs always vision |
+|---|---:|---:|---:|---:|
+| 0, original | 9.999 | 15.451 | 5.452 (1.94 to 9.72) | 96% vs 85% |
+| 1, shuffled | 10.536 | 15.128 | 4.592 (1.13 to 8.53) | 92.9% vs 82.7% |
+| 2, shuffled | 9.127 | 16.145 | 7.018 (3.38 to 11.08) | 92.9% vs 83.2% |
+
+Each seed used the same 220 known rows and 36 reference pairs to predict 252 pairs. Both shuffled seeds passed the original bootstrap and leave-one-dataset-out rules for total forgetting and encoder choice. The encoder comparison covered 197 clear cases per shuffled seed and 191 at seed 0. These intervals resample datasets within a seed. The three orders share datasets and images.
+
+Mean change from seed 0 in percentage points, with mean absolute change in parentheses, across all 288 pairs per seed.
+
+| Seed | Total | Vision | Language |
+|---|---:|---:|---:|
+| 1 | −0.220 (7.267) | −0.623 (7.097) | +0.404 (6.511) |
+| 2 | −1.934 (7.383) | −1.043 (7.254) | −0.892 (6.017) |
+
+Total forgetting changed on 288 pairs at seed 1 and 285 at seed 2. All 576 rows differed from seed 0 on at least one swap accuracy or forgetting measure.
+
 ## Fixed-order repeatability
 
 **The first 576 runs show only that the Kaggle runs are repeatable with identical batches. They do not establish that the method is stable across training seeds.**
