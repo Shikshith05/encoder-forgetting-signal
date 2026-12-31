@@ -2,11 +2,13 @@
 
 [Private Kaggle run, version 2](https://www.kaggle.com/code/shreyaskm06/kaggle?scriptVersionId=390446326) completed in 8 h 34 min 39 s on two T4 GPUs. The three successful pilots from version 1 count once. The [combined CSV](all_runs.csv) contains 576 new confirmation runs, the 288 original seed 0 rows, and 12 calibration runs. All 876 rows passed the coverage and consistency checks.
 
-## Training seeds
+## Fixed-order repeatability
+
+**The first 576 runs show only that the Kaggle runs are repeatable with identical batches. They do not establish that the method is stable across training seeds.**
 
 For every ordered pair, seeds 1 and 2 matched seed 0 on all four swap accuracies and on total, vision and language forgetting. Mean signed and absolute changes were **0.000 percentage points** for each forgetting measure and each new seed. The two new runs had different training times for every pair.
 
-Both training stages used the selected training seed. Image selection and order stayed fixed at seed 0 with up to 2,000 images per split, batch size 64, one epoch per stage and learning rates of 1e-5 then 3e-5. The loaders do not shuffle and use deterministic preprocessing. These results show no measurable seed effect under this protocol. They do not test sensitivity to reshuffling or changing the image sample.
+Both training stages used the selected training seed. Image selection and order stayed fixed at seed 0 with up to 2,000 images per split, batch size 64, one epoch per stage and learning rates of 1e-5 then 3e-5. The loaders do not shuffle and use deterministic preprocessing.
 
 Each seed used the original 220 known rows and 36 references to predict 252 pairs. The forgetting profile had **9.999 points MAE** versus **15.451 for IIMM** for all three seeds. The original bootstrap gave a 95% interval of 1.94 to 9.72 points for the improvement. The encoder test also beat always predicting vision under the original decision rule. The matching repetitions should not be treated as additional independent evidence.
 
